@@ -1,0 +1,25 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+# Chapter 18
+
+Build a private digital home for exactly two partners. Preserve the tagline “Every moment with you is another page worth keeping.” Keep the experience warm, personal and calm. Use Ocean & Sunflowers tokens in app/globals.css, Lora headings, DM Sans text, quiet original SVG accents and Lucide controls. Preserve dark and system themes, focus, touch targets, reduced motion and safe areas. Avoid generic stats grids.
+
+Use strict TypeScript, App Router, local shadcn/ui, Tailwind, Zod and npm with the committed lockfile. Keep database access server-only. Reverify identity and membership for every private read and write. Maintain RLS, ownership, the two-slot invariant and private no-store responses. Never expose credentials, enable registration or allow preview in production. Use synthetic fixtures only. Never run uploaded HTML in this origin.
+
+Read docs before changing module boundaries. Add forward SQL migrations and PostgreSQL tests for policy changes. Run typecheck, lint, Vitest, Playwright and production build. Inspect login and home at 320, 375, 390, 768, 1024, 1366 and 1440px. Keep future modules as working placeholders until scoped. Do not deploy or create paid resources without explicit approval.

@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+
+const origin = "http://127.0.0.1:3191";
+const server = spawn(
+  process.execPath,
+  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3191"],
+  {
+    env: {
+      ...process.env,
+      NODE_ENV: "production",
+      CHAPTER_PREVIEW: "1",
+      SUPABASE_URL: "",
+      SUPABASE_PUBLISHABLE_KEY: "",
+    },
+    stdio: ["ignore", "pipe", "inherit"],
+  },
+);
+try {
+  let ready = false;
+  server.stdout.on("data", (chunk) => {
+    if (/ready/i.test(chunk.toString())) ready = true;
+  });
+  for (let i = 0; i < 150 && !ready && server.exitCode === null; i++)
+    await delay(100);
+  assert.ok(ready, "Production server failed to start");
+  const opts = { headers: { cookie: "fiction=yes" }, redirect: "manual" };
+  const login = await fetch(origin + "/login", opts);
+  assert.equal(login.status, 200);
+  assert.doesNotMatch(await login.text(), /Explore fictional preview/);
+  for (const path of ["/", "/settings", "/notes", "/profile"]) {
+    const res = await fetch(origin + path, opts);
+    assert.equal(res.status, 307);
+    assert.equal(
+      new URL(res.headers.get("location"), origin).pathname,
+      "/login",
+    );
+    assert.match(res.headers.get("cache-control"), /no-store/);
+    assert.match(res.headers.get("x-robots-tag"), /noindex/);
+  }
+  console.log(
+    "Production rejected preview flag and cookie on all four protected routes.",
+  );
+} finally {
+  if (server.exitCode === null) {
+    const done = once(server, "exit");
+    server.kill();
+    await done;
+  }
+}
