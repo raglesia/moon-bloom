@@ -5,7 +5,15 @@ async function enter(page: Page) {
   await expect(page.getByRole("heading", { name: /Good/ })).toBeVisible();
 }
 test("protected routes and recovery", async ({ page }) => {
-  for (const path of ["/", "/notes", "/profile", "/settings", "/timeline"]) {
+  for (const path of [
+    "/",
+    "/notes",
+    "/profile",
+    "/settings",
+    "/timeline",
+    "/gifts",
+    "/gifts/new",
+  ]) {
     const response = await page.goto(path);
     expect(page.url()).toContain("/login");
     expect(response?.headers()["x-robots-tag"]).toContain("noindex");
@@ -19,6 +27,14 @@ for (const width of [320, 375, 390, 768, 1024, 1366, 1440])
     await page.goto("/login");
     async function inspect(name: string) {
       await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveTitle("Moon & Bloom");
+      if (name === "login" || width > 900) {
+        const brand = page.locator(".brand:visible");
+        await expect(brand).toHaveText("Moon & Bloom");
+        expect(
+          await brand.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        ).toBe(true);
+      }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
@@ -40,6 +56,7 @@ for (const width of [320, 375, 390, 768, 1024, 1366, 1440])
     await expect(page.locator("#password")).toHaveAttribute("type", "text");
     await page.getByText("Explore fictional preview").click();
     await expect(page.getByText("Upcoming Special Days")).toBeVisible();
+    await expect(page.getByText("View All Gifts")).toBeVisible();
     await inspect("home");
     if (width <= 900)
       expect(
@@ -57,11 +74,11 @@ for (const width of [320, 375, 390, 768, 1024, 1366, 1440])
   });
 test("notes and preferences", async ({ page }) => {
   await enter(page);
-  await page.getByText("View all").click();
+  await page.getByRole("link", { name: "View all", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Little Love Notes", level: 1 }),
   ).toBeVisible();
-  await page.getByText("Leave a Note").click();
+  await page.getByRole("button", { name: "Leave a Note", exact: true }).click();
   await page.getByRole("textbox").fill("First draft");
   await page.getByText("Send note").click();
   await page.getByLabel("Edit note").click();

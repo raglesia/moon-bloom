@@ -1,3 +1,4 @@
+import { policies } from "./gift-policy";
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import { test, expect } from "vitest";
@@ -64,5 +65,13 @@ test("migration, provisioning, membership, RLS and authorship", async () => {
   expect(
     (await db.query("delete from love_notes returning *")).rows,
   ).toHaveLength(1);
+  await policies(db, a, b, c);
+  await db.exec("reset role");
+  await db.exec(
+    readFileSync("supabase/migrations/202612310001_moon_bloom.sql", "utf8"),
+  );
+  expect(
+    (await db.query("select relationship_name from relationships")).rows,
+  ).toEqual([{ relationship_name: "Moon & Bloom" }]);
   await db.close();
 }, 30000);

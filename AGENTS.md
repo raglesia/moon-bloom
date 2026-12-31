@@ -16,10 +16,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# Chapter 18
+# Moon & Bloom
 
 Build a private digital home for exactly two partners. Preserve the tagline “Every moment with you is another page worth keeping.” Keep the experience warm, personal and calm. Use Ocean & Sunflowers tokens in app/globals.css, Lora headings, DM Sans text, quiet original SVG accents and Lucide controls. Preserve dark and system themes, focus, touch targets, reduced motion and safe areas. Avoid generic stats grids.
 
 Use strict TypeScript, App Router, local shadcn/ui, Tailwind, Zod and npm with the committed lockfile. Keep database access server-only. Reverify identity and membership for every private read and write. Maintain RLS, ownership, the two-slot invariant and private no-store responses. Never expose credentials, enable registration or allow preview in production. Use synthetic fixtures only. Never run uploaded HTML in this origin.
 
 Read docs before changing module boundaries. Add forward SQL migrations and PostgreSQL tests for policy changes. Run typecheck, lint, Vitest, Playwright and production build. Inspect login and home at 320, 375, 390, 768, 1024, 1366 and 1440px. Keep future modules as working placeholders until scoped. Do not deploy or create paid resources without explicit approval.
+
+## Gift Studio
+
+Maintain /gifts, /gifts/new and the ID-based detail and edit pages before extending Memories or Timeline. Keep synthetic gift state on the preview server. Only the author sees drafts. Before release a recipient can see exactly id, theme, unlock_at and state for wrapped gifts. Hidden gifts must be absent. Use PostgreSQL statement time and recheck on delivery and website launch. Preserve one immutable opening per gift and one reaction per partner. Keep the host lists exact and synchronized. Never fetch gift URLs, expose app tokens, embed unreviewed content or execute gift archives. Run the gift privacy tests and inspect light, dark and mobile screenshots after UI changes.

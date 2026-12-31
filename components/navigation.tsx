@@ -51,12 +51,13 @@ export function Navigation({
   create: () => void;
   demo: boolean;
 }) {
+  const menu = useRef<HTMLDialogElement>(null);
   const ref = useRef<HTMLDialogElement>(null);
   const links = Object.entries(routes).map(([key, Icon]) => (
     <Link
       key={key}
       href={key === "home" ? "/" : "/" + key}
-      aria-current={page === key ? "page" : undefined}
+      aria-current={page.split("/")[0] === key ? "page" : undefined}
     >
       <Icon />
       {title(key)}
@@ -88,7 +89,7 @@ export function Navigation({
       <nav className="bottom">
         {links[0]}
         {links[1]}
-        <button onClick={create}>
+        <button onClick={() => menu.current?.showModal()}>
           <Plus />
           Create
         </button>
@@ -98,6 +99,29 @@ export function Navigation({
           More
         </button>
       </nav>
+      <dialog ref={menu} aria-label="Create">
+        <header>
+          <h2>Create</h2>
+          <button aria-label="Close" onClick={() => menu.current?.close()}>
+            <X />
+          </button>
+        </header>
+        <nav>
+          <Link href="/gifts/new" onClick={() => menu.current?.close()}>
+            <Gift />
+            Create Gift
+          </Link>
+          <button
+            onClick={() => {
+              menu.current?.close();
+              create();
+            }}
+          >
+            <NotebookPen />
+            Leave a Note
+          </button>
+        </nav>
+      </dialog>
       <dialog ref={ref} aria-label="More">
         <header>
           <Brand />

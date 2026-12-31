@@ -1,8 +1,10 @@
+import { appName } from "@/lib/brand";
 import "@fontsource-variable/lora/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "./globals.css";
+import "./studio.css";
 export const metadata = {
-  title: "Chapter 18",
+  title: appName,
   robots: { index: false, follow: false },
 };
 export const viewport = { viewportFit: "cover" };

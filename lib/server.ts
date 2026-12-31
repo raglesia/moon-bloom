@@ -43,7 +43,8 @@ export async function member() {
 }
 export async function loadHome(): Promise<Home> {
   if (preview()) {
-    if (!(await cookies()).has("fiction")) redirect("/login");
+    if (!/^[a-f0-9-]{36}$/.test((await cookies()).get("fiction")?.value ?? ""))
+      redirect("/login");
     return {
       demo: true,
       me: { id: "1", display_name: "Mia", nickname: "Mia", bio: "" },

@@ -277,8 +277,19 @@ aside {
   padding: 31px 19px 18px;
   overflow: auto;
 }
+aside .brand,
+dialog .brand {
+  font-size: 20px;
+  gap: 6px;
+}
+aside .brand span,
+dialog .brand span {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
 aside .brand {
-  margin-left: 9px;
+  margin-left: 2px;
 }
 aside nav:last-child {
   margin-top: auto;
@@ -585,6 +596,9 @@ dialog nav {
 @media (max-width: 1140px) {
   .shell {
     --rail: 204px;
+  }
+  aside .brand {
+    font-size: 19px;
   }
   aside {
     padding: 24px 10px;

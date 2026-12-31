@@ -1,6 +1,18 @@
 # Gift Studio design
 
-Phase 1 displays a placeholder. Do not accept or execute archives yet.
+## Phase 2 · External website gifts
+
+Open Gifts and choose Create Gift. The recipient is always the other member. Enter a title, description, category, message, illustrated cover and optional occasion date. A draft needs only a title. Check the deployed HTTPS URL and preview the approved destination in a separate tab. Choose one of six wrapping designs, preview the reveal and choose delivery. Review the summary before submitting. Manage your own entries from the collection to edit, publish or delete them.
+
+Schedule in the relationship timezone. The app converts local time to UTC and rejects ambiguous or nonexistent times. At the exact database deadline a published gift becomes available. Before then a wrapped gift shows a countdown and a hidden one is absent. The browser asks the server again at zero. No background job is required. Open Gift starts a presentation. Only Unwrap Gift by the recipient records first opening. Preview, replay, prefetch and website visits do not overwrite it.
+
+Available gifts support a reaction per partner and comments up to 500 characters. Select an active reaction to remove it. Only comment authors can revise or delete their own text. Deleting the entire gift also deletes its discussion.
+
+Approve exact hostnames using [database setup](database.md#gift-studio). External pages open separately with noopener and noreferrer. A website can still be accessed independently through its public address. There is no embedded viewer or upload endpoint.
+
+## Future isolated ZIP hosting
+
+The following design is reserved for a later phase. Do not accept or execute archives yet.
 
 ## Storage and processing
 

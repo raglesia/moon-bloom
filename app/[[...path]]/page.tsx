@@ -24,7 +24,8 @@ export default async function Page({
       "settings",
       "profile",
       "notes",
-    ].includes(page)
+    ].includes(page) &&
+    !/^gifts\/(new|[a-f0-9-]{36}(\/edit)?)$/.test(page)
   )
     notFound();
   return (

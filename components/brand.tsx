@@ -1,8 +1,9 @@
+import { appName } from "@/lib/brand";
 export default function Brand() {
   return (
     <div className="brand">
       <span />
-      Chapter 18
+      {appName}
     </div>
   );
 }

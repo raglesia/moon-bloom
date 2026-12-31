@@ -6,7 +6,7 @@ import { client, member } from "@/lib/server";
 import { preview, profile, theme, note } from "@/lib/core";
 export async function enterDemo() {
   if (!preview()) redirect("/login");
-  (await cookies()).set("fiction", "yes", {
+  (await cookies()).set("fiction", crypto.randomUUID(), {
     httpOnly: true,
     sameSite: "strict",
     path: "/",

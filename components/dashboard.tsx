@@ -31,6 +31,7 @@ import {
   owns,
   note,
 } from "@/lib/core";
+import { Studio } from "./gifts/studio";
 import { Navigation, title } from "./navigation";
 import { Button } from "./ui/button";
 const date = (iso: string, weekday = false) =>
@@ -47,7 +48,7 @@ const actions = [
   ["Share a Moment", "timeline", Camera],
   ["Upload Memories", "memories", ImagePlus],
   ["Write a Letter", "letters", Mail],
-  ["Create a Gift", "gifts", Gift],
+  ["Create a Gift", "gifts/new", Gift],
   ["Leave a Note", "notes", Feather],
 ] as const;
 export default function Dashboard({
@@ -207,7 +208,9 @@ export default function Dashboard({
         transition={{ duration: reduce ? 0 : 0.24 }}
         animate={{ opacity: 1 }}
       >
-        {page === "home" ? (
+        {page.startsWith("gifts") ? (
+          <Studio page={page} home={home} />
+        ) : page === "home" ? (
           <>
             <header>
               <div>
@@ -257,7 +260,7 @@ export default function Dashboard({
                     <Icon />
                     <span>
                       {label}
-                      <small>Coming soon</small>
+                      {key !== "gifts/new" && <small>Coming soon</small>}
                     </span>
                   </Link>
                 ),
@@ -301,33 +304,7 @@ export default function Dashboard({
                 <p>Your first photo will find a home here.</p>
               </section>
               <section className="gifts">
-                <h2>Gift Collection</h2>
-                <svg aria-hidden="true" viewBox="0 0 120 96">
-                  <path
-                    d="M60 33C-4 26 46-26 60 33C74-26 124 26 60 33"
-                    fill="none"
-                    stroke="#ce6576"
-                    strokeWidth="8"
-                  />
-                  <rect
-                    x="19"
-                    y="36"
-                    width="82"
-                    height="56"
-                    rx="6"
-                    fill="#efb03f"
-                  />
-                  <rect
-                    x="12"
-                    y="29"
-                    width="96"
-                    height="19"
-                    rx="4"
-                    fill="#ffda72"
-                  />
-                  <path stroke="#d96379" strokeWidth="14" d="M60 29v63" />
-                </svg>
-                <p>No gifts yet. A spot for future surprises.</p>
+                <Studio page="home" home={home} />
               </section>
             </div>
           </>
@@ -427,7 +404,7 @@ export default function Dashboard({
           </>
         )}
         <p role="status">{pending ? "Saving…" : status}</p>
-        {demo && <small>Fictional preview · This tab only</small>}
+        {demo && <small>Fictional preview · Temporary data</small>}
       </motion.main>
       <dialog
         ref={dialog}

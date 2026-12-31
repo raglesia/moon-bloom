@@ -10,3 +10,27 @@
 The constant unique index permits one home. A required slot is either 1 or 2. A unique constraint on (relationship_id, slot) serializes conflicting inserts. Primary and unique keys also prevent duplicate residents. No count-then-insert race exists. Notes reference both memberships and block accidental removal of their authors or recipients. Plan retention and backup before any administrator changes membership.
 
 Authenticated clients see their own membership, both profiles, their own preferences and notes involving them. Only the author can edit content or delete a note. Column grants prevent rewriting ownership, IDs or timestamps. The shared-profile helper uses a fixed search path and controlled execution rights. Keep table ownership with the trusted migration administrator.
+
+## Gift Studio
+
+Use a disposable staging project with synthetic users first. If Phase 1 is already installed, leave its migration and provision.sql untouched. On a fresh database complete Phase 1 above.
+
+1. As project owner run [202612300001_gift_studio.sql](../supabase/migrations/202612300001_gift_studio.sql) once in SQL Editor. This adds gifts, gift_openings, gift_reactions and gift_comments with RLS. The private schema holds the owner-managed hostname list. No existing rows need backfilling.
+2. Review each destination and its ownership. Example SQL using a fictional host follows. Substitute the actual lowercase host without protocol, port, wildcard or path.
+
+```sql
+insert into chapter_private.gift_hosts(host)
+values ('example-gift.vercel.app')
+on conflict do nothing;
+```
+
+3. Set GIFT_ALLOWED_HOSTS=example-gift.vercel.app in the server environment, using the same exact names separated by commas. Restart Next.js. Removing a host from the server setting blocks subsequent launches. Remove its corresponding private database row to block new RPC writes too.
+4. Verify one account can save a draft and the other sees no row. Check wrapped and hidden schedules from both accounts. Check that a third identity sees no gifts. Test two independent recipient sessions unwrapping together and verify a single immutable opening. Test a denied host before any real gifts.
+
+Clients have SELECT under RLS only. The gift_shelf() security-definer function authorizes each row and builds a four-field teaser only for wrapped deliveries. The gift_write(op,target,payload) function derives both users, locks the gift, checks ownership and delivery, and applies one operation. Both functions pin the search path. Opening rows use the gift ID as primary key. The recipient is fixed by the parent gift. The reaction key is (gift_id,user_id). Comment writes match both gift and actor. Author deletion cascades to that gift’s responses. Once delivered, editing cannot return the gift to draft or reschedule it.
+
+Vitest uses embedded PGlite with simulated auth.uid(). The test issues simultaneous open promises on one serialized database connection. This checks idempotence but does not replace a multi-connection staging test.
+
+## Moon & Bloom branding
+
+Apply [202612310001_moon_bloom.sql](../supabase/migrations/202612310001_moon_bloom.sql) after the earlier migrations. It updates the default and renames only relationships that still use the original name. Custom names remain unchanged.

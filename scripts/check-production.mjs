@@ -26,11 +26,22 @@ try {
   for (let i = 0; i < 150 && !ready && server.exitCode === null; i++)
     await delay(100);
   assert.ok(ready, "Production server failed to start");
-  const opts = { headers: { cookie: "fiction=yes" }, redirect: "manual" };
+  const opts = {
+    headers: { cookie: "fiction=00000000-0000-4000-8000-000000000000" },
+    redirect: "manual",
+  };
   const login = await fetch(origin + "/login", opts);
   assert.equal(login.status, 200);
   assert.doesNotMatch(await login.text(), /Explore fictional preview/);
-  for (const path of ["/", "/settings", "/notes", "/profile"]) {
+  for (const path of [
+    "/",
+    "/settings",
+    "/notes",
+    "/profile",
+    "/gifts",
+    "/gifts/new",
+    "/visit/00000000-0000-4000-8000-000000000000",
+  ]) {
     const res = await fetch(origin + path, opts);
     assert.equal(res.status, 307);
     assert.equal(
@@ -41,7 +52,7 @@ try {
     assert.match(res.headers.get("x-robots-tag"), /noindex/);
   }
   console.log(
-    "Production rejected preview flag and cookie on all four protected routes.",
+    "Production rejected preview flag and cookie on all protected routes tested.",
   );
 } finally {
   if (server.exitCode === null) {

@@ -1,4 +1,4 @@
-# Chapter 18
+# Moon & Bloom
 
 Every moment with you is another page worth keeping.
 
@@ -24,3 +24,11 @@ Run `npm run typecheck`, `npm run lint`, `npm test`, `npm run e2e`, then `npm ru
 After a successful build run `node scripts/check-production.mjs` to verify the production server ignores preview access even with a fictional cookie. This check uses loopback port 3191 and blanks Supabase configuration.
 
 TypeScript 6 and ESLint 9 match the installed Next.js lint plugins' peer ranges. Recheck those ranges when upgrading the toolchain.
+
+## Phase 2 · Gift Studio
+
+Open /gifts or use Create Gift on Home. Choose a cover, add an approved HTTPS website, wrap the gift and review delivery. Preview uses example.com only. Enter through the fictional preview button for a fresh collection. Gift state lives in development server memory per login and may reset on restart. Notes and profile edits remain tab-local.
+
+For a Supabase environment, apply the forward migration and configure both hostname lists in [database setup](docs/database.md#gift-studio). Set GIFT_ALLOWED_HOSTS only on the server. Empty lists disable external destinations. Keep .env.example free of actual project values before sharing. The journal can delay discovery of a link. A publicly deployed website remains public.
+
+See [Gift Studio](docs/gift-studio.md) for the workflow and [screenshots](docs/screens). Run the production isolation check after building. All automated tests run with synthetic data.

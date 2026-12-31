@@ -9,3 +9,9 @@ Use Auth rate limits, a strong password policy, email confirmation and a trusted
 Preview requires development mode and an explicit flag. It cannot create a Supabase client. The fiction cookie conveys no authority in normal builds. Never expose a dev server to the internet.
 
 Before release test both accounts, a third authenticated outsider and an anonymous session against staging. Verify direct REST reads and writes, revoked sessions, password reset, expired links, refresh, sign-out and browser back navigation. Verify protected pages and RSC requests never hit a shared cache. Confirm backups and practice restoring synthetic data. Review dependencies with npm audit.
+
+## Gift boundaries
+
+Keep chapter_private outside exposed schemas. Review both the migration and the database grants after applying it. Authenticated API reads cannot retrieve any recipient gift row before release. The projected shelf returns only an opaque ID, wrapping theme, UTC deadline and locked state for visible surprises. Drafts and hidden schedules have no recipient projection. Do not log payloads or attach gift content to analytics, notifications, search indexes or shared caches.
+
+Only approve HTTPS sites you control and have reviewed, including their redirects and DNS. Verify they resolve publicly and never point to private infrastructure. The application checks exact hostname syntax, rejects IP literals, local names, credentials and nonstandard ports, and performs no network probes. It cannot control later DNS changes, external redirects, tracking, content changes or a visitor sharing the URL. Keep app cookies host-only and use a separate origin. Do not put tokens or personal details into gift links. Never grant shared wildcard domains. Test with the lists empty to confirm fail-closed behavior.

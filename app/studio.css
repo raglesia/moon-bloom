@@ -1,0 +1,438 @@
+.studio,
+.studioForm,
+.conversation,
+.keepsake,
+.reveal,
+.shell .gifts {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  align-content: start;
+}
+.studio > *,
+.studioForm > *,
+.paired > *,
+.detail > *,
+.collection > * {
+  min-width: 0;
+}
+.studio header {
+  flex-wrap: wrap;
+}
+.studio header p {
+  max-width: 54ch;
+}
+.studio .primary,
+.opening .primary {
+  width: fit-content;
+}
+.studio select {
+  appearance: auto;
+  background-color: var(--surface);
+  border: 1px solid #94acbd;
+  border-radius: 11px;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  height: 52px;
+  margin-top: 7px;
+}
+.studio input {
+  height: 52px;
+}
+.studio input::placeholder {
+  color: var(--muted);
+}
+.studioForm {
+  width: min(100%, 780px);
+  gap: 16px;
+}
+.studioForm progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--active);
+}
+.studioForm h2:focus {
+  outline: none;
+}
+.studioForm textarea,
+.conversation textarea {
+  min-height: 96px;
+}
+.studioForm legend {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.studioForm a svg,
+.giftCard svg:not(.art),
+.reveal button svg {
+  display: inline;
+  vertical-align: middle;
+}
+.paired,
+.filters,
+.swatches,
+.collection,
+.detail {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.swatches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.swatches button {
+  padding: 5px;
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  font-size: 13px;
+}
+.swatches button[aria-pressed="true"] {
+  border-color: var(--link);
+  background: var(--soft);
+}
+.swatches .art {
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360/176;
+  border-radius: 16px;
+}
+.studioForm > .art {
+  max-width: 380px;
+}
+.giftTabs,
+.tools,
+.return {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.giftTabs {
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+.giftTabs button {
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  padding: 8px 13px;
+}
+.giftTabs button[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--link);
+}
+.filters {
+  grid-template-columns: 1fr minmax(170px, 24%) minmax(120px, 18%);
+  gap: 10px;
+}
+.filters input,
+.filters select {
+  margin: 0;
+}
+.collection {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 266px), 1fr));
+  gap: 22px;
+}
+.shell .giftCard {
+  padding: 11px 11px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 440px;
+  box-shadow: 0 6px 20px #29456008;
+}
+.giftCard > *:not(.art) {
+  margin-inline: 8px;
+}
+.giftCard .art {
+  margin-bottom: 5px;
+  border-radius: 13px;
+}
+.giftCard h2 {
+  font-size: 21px;
+}
+.giftCard footer,
+.giftCard > a {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 15px;
+  min-height: 44px;
+}
+.giftCard footer {
+  justify-content: space-between;
+}
+.giftCard footer span {
+  margin: 0;
+  font-size: 14px;
+}
+.giftCard footer svg {
+  margin-right: 5px;
+  width: 17px;
+  color: #c66078;
+}
+.giftCard footer a,
+.return,
+.giftRow,
+.tools a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.countdown {
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--link);
+}
+.keepsake .countdown {
+  font-size: clamp(18px, 3.6vw, 40px);
+}
+.keepsake {
+  max-width: 700px;
+}
+.detail {
+  align-items: start;
+  grid-template-columns: 1.1fr 1fr;
+}
+.detail .keepsake:only-child {
+  grid-column: 1/-1;
+}
+.personal,
+.conversation article p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.personal {
+  padding: 18px;
+  background: var(--paper);
+  border-radius: 15px;
+  font: 500 18px/1.75 var(--serif);
+  color: var(--text);
+}
+.conversation article {
+  padding: 0 0 12px;
+}
+.conversation article p {
+  font:
+    400 16px/1.6 "DM Sans Variable",
+    sans-serif;
+}
+.tools button:not(.primary) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 5px 9px;
+  font-size: 14px;
+}
+.tools button[aria-pressed="true"],
+.tools button:hover:not(.primary) {
+  background: var(--soft);
+}
+.tools {
+  gap: 6px;
+}
+.conversation form .tools {
+  margin-top: 12px;
+}
+.opening {
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  padding: calc(env(safe-area-inset-top) + 62px) 18px
+    calc(env(safe-area-inset-bottom) + 40px);
+}
+.opening[open] {
+  display: grid;
+  place-items: center;
+}
+.closeGift {
+  position: absolute;
+  right: 18px;
+  top: calc(env(safe-area-inset-top) + 12px);
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+.reveal {
+  width: min(100%, 630px);
+  justify-items: center;
+  text-align: center;
+  gap: 24px;
+}
+.reveal h2 {
+  font-size: clamp(24px, 3.8vw, 36px);
+  max-width: 24ch;
+}
+.reveal .art {
+  border-radius: 32px;
+}
+.reveal small {
+  font-size: 16px;
+}
+.shell .gifts {
+  gap: 10px;
+  align-content: start;
+}
+.giftRow {
+  gap: 12px;
+  font-size: 14px;
+}
+.giftRow .art {
+  width: 76px;
+  border-radius: 8px;
+  flex: none;
+}
+.giftRow .countdown {
+  font-size: 14px;
+}
+.surprise {
+  background: var(--paper);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-family: var(--serif);
+}
+.gifts header {
+  flex-wrap: wrap;
+}
+.skeleton {
+  background: var(--wash);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 175px;
+  animation: pulseGift 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulseGift {
+  to {
+    opacity: 0.55;
+  }
+}
+.studio [role="alert"] {
+  padding: 12px;
+  background: var(--blush);
+  color: var(--text);
+  border-radius: 10px;
+}
+@media (max-width: 1050px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .filters {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .filters input {
+    grid-column: 1/-1;
+  }
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .giftTabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .giftTabs button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .studio {
+    gap: 15px;
+  }
+  .collection {
+    justify-items: center;
+  }
+  .shell .giftCard {
+    width: 100%;
+  }
+  .studioForm input[type="datetime-local"] {
+    padding: 8px;
+    font-size: 15px;
+  }
+  .studioForm header {
+    gap: 6px;
+  }
+  .studioForm .primary {
+    padding-inline: 12px;
+  }
+  .studio .tools button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 365px) {
+  .giftTabs button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .swatches button {
+    font-size: 12px;
+  }
+  .studio .filters select {
+    padding: 5px;
+    font-size: 14px;
+  }
+}
+.studioForm progress::-webkit-progress-value {
+  background: var(--active);
+}
+.studioForm progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 6px;
+}
+.studioForm progress::-moz-progress-bar {
+  background: var(--active);
+}
+.giftCard h2,
+.giftCard p,
+.reveal h2,
+.reveal p {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.reveal {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reveal h2 {
+  max-width: min(24ch, 100%);
+}
+.giftCard footer a,
+.giftCard > a,
+.gifts a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.studioForm {
+  margin-inline: auto;
+}
+.studioForm input,
+.studioForm textarea,
+.studioForm select {
+  scroll-margin-block: 70px;
+}
+@media (min-width: 1100px) {
+  .collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
