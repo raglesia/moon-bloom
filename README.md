@@ -32,3 +32,9 @@ Open /gifts or use Create Gift on Home. Choose a cover, add an approved HTTPS we
 For a Supabase environment, apply the forward migration and configure both hostname lists in [database setup](docs/database.md#gift-studio). Set GIFT_ALLOWED_HOSTS only on the server. Empty lists disable external destinations. Keep .env.example free of actual project values before sharing. The journal can delay discovery of a link. A publicly deployed website remains public.
 
 See [Gift Studio](docs/gift-studio.md) for the workflow and [screenshots](docs/screens). Run the production isolation check after building. All automated tests run with synthetic data.
+
+## Phase 3 · Our Memories
+
+Open /memories in fictional preview for photos, videos, albums, comments, favorites and Recently Deleted. Try /memories/upload with synthetic files. Settings shows storage. Profile supports square portraits. Customize gift covers on a saved gift. Preview stores media on the temporary local server, isolated by login.
+
+Read the [R2 setup guide](docs/cloudflare-r2-setup.md), [storage lifecycle](docs/media-storage.md), [processing requirements](docs/media-processing.md) and [screenshot index](docs/screens/media/README.md). No provider is needed for preview.

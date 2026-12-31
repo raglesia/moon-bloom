@@ -30,12 +30,23 @@ try {
     headers: { cookie: "fiction=00000000-0000-4000-8000-000000000000" },
     redirect: "manual",
   };
+  assert.ok(
+    !(
+      await fetch(
+        origin + "/api/media?id=00000000-0000-4000-8000-000000000000",
+        opts,
+      )
+    ).ok,
+  );
   const login = await fetch(origin + "/login", opts);
   assert.equal(login.status, 200);
   assert.doesNotMatch(await login.text(), /Explore fictional preview/);
   for (const path of [
     "/",
     "/settings",
+    "/memories",
+    "/memories/upload",
+    "/memories/albums",
     "/notes",
     "/profile",
     "/gifts",

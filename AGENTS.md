@@ -27,3 +27,7 @@ Read docs before changing module boundaries. Add forward SQL migrations and Post
 ## Gift Studio
 
 Maintain /gifts, /gifts/new and the ID-based detail and edit pages before extending Memories or Timeline. Keep synthetic gift state on the preview server. Only the author sees drafts. Before release a recipient can see exactly id, theme, unlock_at and state for wrapped gifts. Hidden gifts must be absent. Use PostgreSQL statement time and recheck on delivery and website launch. Preserve one immutable opening per gift and one reaction per partner. Keep the host lists exact and synchronized. Never fetch gift URLs, expose app tokens, embed unreviewed content or execute gift archives. Run the gift privacy tests and inspect light, dark and mobile screenshots after UI changes.
+
+## Our Memories
+
+Keep /api/media server-only and no-store. Recheck identity, scoped membership and gift visibility. Preserve the private bloom schema, transactional reservations, quarantine and immutable approved keys. Keep illustration and initials fallbacks. Use synthetic fixtures, isolated preview and a separate staging bucket. Never log grants. Test variant authorization, range reads, interrupted processing, deletion, quota races and scheduled covers. Review docs/media-storage.md before changing storage.

@@ -30,6 +30,8 @@
   },
   "private": true,
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1200.0",
+    "@aws-sdk/s3-request-presigner": "^3.1200.0",
     "@fontsource-variable/dm-sans": "^6.0.1",
     "@fontsource-variable/lora": "^6.0.1",
     "@radix-ui/react-slot": "^1.5.6",
@@ -40,10 +42,15 @@
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "^16.5.3",
+    "postgres": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@deepailab/ffmpeg-win32-x64": "^9.1.0"
   }
 }

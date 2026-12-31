@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { X, ExternalLink, RotateCcw } from "lucide-react";
+import { GiftCover } from "../media-tools";
 import { Art } from "./art";
 import { Button } from "../ui/button";
 import type { Details } from "@/lib/gifts";
@@ -11,7 +12,7 @@ export function Opening({
   onClose,
   website,
 }: {
-  gift: Details;
+  gift: Details & { id?: string };
   sender: string;
   onOpen?: () => Promise<boolean>;
   onClose: () => void;
@@ -53,11 +54,17 @@ export function Opening({
         <small>
           {onOpen ? "From " + sender : "Wrapping preview · " + sender}
         </small>
-        <Art
-          theme={stage === "revealed" ? gift.cover : gift.theme}
-          box={stage !== "revealed"}
-          animate={stage === "playing"}
-        />
+        {stage === "revealed" && gift.id ? (
+          <GiftCover id={gift.id}>
+            <Art theme={gift.cover} />
+          </GiftCover>
+        ) : (
+          <Art
+            theme={stage === "revealed" ? gift.cover : gift.theme}
+            box={stage !== "revealed"}
+            animate={stage === "playing"}
+          />
+        )}
         {stage === "revealed" ? (
           <>
             <h2>{gift.title}</h2>

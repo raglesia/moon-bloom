@@ -1,3 +1,4 @@
+import { Face, GiftCover, Picture } from "../media-tools";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -50,7 +51,11 @@ export function Detail({
         />
       )}
       <section className="keepsake">
-        <Art theme={g.cover} />
+        <GiftCover id={g.id}>
+          <Art theme={g.cover} />
+        </GiftCover>
+        {mine && <Picture gift={g.id} />}
+        <Face mine={mine} />
         <small>
           {g.category} · From {name(g.author_id)} ·{" "}
           {g.occasion || stamp(g.unlock_at, home.zone)}

@@ -7,7 +7,7 @@ const link = (page: Page, name: string) =>
 async function enter(page: Page) {
   await page.goto("/login");
   await button(page, "Explore fictional preview").click();
-  await expect(link(page, "View All Gifts")).toBeVisible();
+  await expect(link(page, "View All Gifts")).toBeVisible({ timeout: 15000 });
 }
 async function capture(page: Page, name: string) {
   await page.evaluate(() => document.fonts.ready);

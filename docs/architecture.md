@@ -15,3 +15,7 @@ The existing private catch-all authenticates the home. components/gifts/studio.t
 The database projects permitted gifts and its statement timestamp together. The UI uses elapsed monotonic time for display and refreshes the snapshot at the earliest visible deadline, every 30 seconds and on returning to the page. A zero countdown never grants access. The collection searches only that projection and renders six items per increment. The current two-person implementation reads the entire authorized collection including comments. Split details and add server pagination for larger archives.
 
 The editor and opening dialog do not depend on the social feed. /visit/[id] reads the current authorized snapshot, validates the stored URL again and issues a no-store, no-referrer redirect. A GET never records an opening. The explicit unwrap action performs that mutation. No scheduler, queue, storage bucket, DNS lookup or website scraping is needed.
+
+## Memories
+
+The App Router serves /memories, /memories/upload and album routes inside the existing dashboard. Components call /api/media. lib/media-db.ts shares parameterized transactions between embedded PostgreSQL preview and a restricted server connection. lib/media-library.ts handles visibility and mutations. lib/media-upload.ts manages leases and publication. The processing and storage adapters own binary formats and object access. The shelf remains authoritative for gifts. See [media storage](media-storage.md).

@@ -1,0 +1,9 @@
+# Processing runtime
+
+Use a dedicated Node 24 host with private temporary disk, verified TLS, outbound access only to required providers, and a hard memory and CPU budget. This synchronous adapter buffers the source and derivatives. Allow several GB of RAM per large video and at least twice the upload limit on temporary disk per active processor. Limit concurrent finish requests at ingress and set a request timeout below the 30-minute lease. Do not deploy this handler unchanged to short-lived functions. Direct PUT bypasses application body limits. Playback and downloads require a streaming-capable host with Range support.
+
+Sharp validates JPEG, PNG and WebP, limits decoded size to 40 MP and 15,000 pixels per axis, applies EXIF orientation and produces metadata-free WebP thumbnails and display copies. Export HEIC and HEIF as JPEG before upload. Original files are preserved. Avatar cropping happens before upload.
+
+Set FFMPEG_PATH and FFPROBE_PATH to absolute executable paths in a patched, sandboxed runtime. Deny network and access to unrelated files for both tools. Use a writable scratch directory and reap stale temporary directories after crashes. Windows preview can unpack the pinned optional tools into node_modules. Other systems require explicit paths. The sample WebM can play without the processor. Missing executables reject new videos.
+
+The server serializes finalization per process. The adapter probes MOV/MP4 and WebM, validates stream types, codecs, duration, dimensions and pixel format, remuxes for playback and decodes a JPEG poster. It accepts 8-bit 4:2:0 H.264 with optional AAC and VP8/VP9 with optional Opus. No HEVC transcoding. Browser support varies. Each subprocess gets 45 seconds and bounded output. Test high-bitrate and rotated samples on the target devices. Remuxing and poster decode cannot guarantee every frame is intact. Preserve originals for recovery.

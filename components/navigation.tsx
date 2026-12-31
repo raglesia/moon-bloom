@@ -1,4 +1,5 @@
 "use client";
+import { Face } from "./media-tools";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -59,6 +60,7 @@ export function Navigation({
       href={key === "home" ? "/" : "/" + key}
       aria-current={page.split("/")[0] === key ? "page" : undefined}
     >
+      {key === "profile" ? <Face initial="" /> : null}
       <Icon />
       {title(key)}
     </Link>
@@ -107,6 +109,10 @@ export function Navigation({
           </button>
         </header>
         <nav>
+          <Link href="/memories/upload" onClick={() => menu.current?.close()}>
+            <Images />
+            Upload Memories
+          </Link>
           <Link href="/gifts/new" onClick={() => menu.current?.close()}>
             <Gift />
             Create Gift

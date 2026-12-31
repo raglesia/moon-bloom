@@ -5,6 +5,8 @@ const config: NextConfig = {
     process.env.CHAPTER_PREVIEW === "1"
       ? ".preview"
       : ".next",
+  serverExternalPackages: ["@electric-sql/pglite", "postgres", "sharp"],
+  images: { unoptimized: true },
   devIndicators: false,
   poweredByHeader: false,
   async headers() {

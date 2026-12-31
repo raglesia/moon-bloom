@@ -18,6 +18,7 @@ import {
   type Shelf,
 } from "@/lib/gifts";
 import type { Home } from "@/lib/core";
+import { GiftCover } from "../media-tools";
 import { Art } from "./art";
 import { Editor } from "./editor";
 import { Detail } from "./detail";
@@ -77,10 +78,13 @@ function Summary({
       {[fresh[0], upcoming[0], recent[0]].map((g, i) =>
         g ? (
           <Link key={g.id} href={path(g)} className="giftRow">
-            <Art
-              theme={g.state === "locked" ? g.theme : g.cover}
-              box={g.state === "locked"}
-            />
+            {g.state === "locked" ? (
+              <Art theme={g.theme} box />
+            ) : (
+              <GiftCover id={g.id}>
+                <Art theme={g.cover} />
+              </GiftCover>
+            )}
             <span>
               <small>
                 {["New arrival", "Wrapped surprise", "Recently opened"][i]}
@@ -348,10 +352,13 @@ export function Studio({ home, page }: { home: Home; page: string }) {
       <div className="collection">
         {list.slice(0, limit).map((g) => (
           <section className="giftCard" key={g.id}>
-            <Art
-              theme={g.state === "locked" ? g.theme : g.cover}
-              box={g.state === "locked"}
-            />
+            {g.state === "locked" ? (
+              <Art theme={g.theme} box />
+            ) : (
+              <GiftCover id={g.id}>
+                <Art theme={g.cover} />
+              </GiftCover>
+            )}
             {g.state === "locked" ? (
               <>
                 <small>

@@ -34,3 +34,9 @@ Vitest uses embedded PGlite with simulated auth.uid(). The test issues simultane
 ## Moon & Bloom branding
 
 Apply [202612310001_moon_bloom.sql](../supabase/migrations/202612310001_moon_bloom.sql) after the earlier migrations. It updates the default and renames only relationships that still use the original name. Custom names remain unchanged.
+
+## Private media
+
+Apply [202701010001_memories.sql](../supabase/migrations/202701010001_memories.sql) once after the rename. The migration creates the bloom schema, ten RLS tables, a narrow membership function and the NOLOGIN group bloom_backend. Keep bloom outside exposed schemas. The migration owner needs role creation privileges. Use an isolated server login with INHERIT and only bloom_backend membership. Set a random password through a secure administrative interface. Store the URL as MEDIA_DATABASE_URL only on the server. Do not grant the group to any API role or use the database owner at runtime.
+
+The group can read and write all media for this two-person installation. The application enforces per-member permissions. Composite foreign keys constrain owners and album joins. The membership function locks the verified membership during each transaction. The optional public.gifts foreign key cascades deletion of the association only. Verify grants as the restricted login in staging. Preview omits public.gifts and uses the fictional shelf.

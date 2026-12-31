@@ -73,5 +73,38 @@ test("migration, provisioning, membership, RLS and authorship", async () => {
   expect(
     (await db.query("select relationship_name from relationships")).rows,
   ).toEqual([{ relationship_name: "Moon & Bloom" }]);
+  await db.exec(
+    readFileSync("supabase/migrations/202701010001_memories.sql", "utf8"),
+  );
+  expect(
+    (
+      await db.query(
+        "select * from pg_tables where schemaname='bloom' and rowsecurity",
+      )
+    ).rows,
+  ).toHaveLength(10);
+  await expect(
+    db.exec(
+      "insert into bloom.albums(home,owner_id,title) select id,'" +
+        c +
+        "','invalid' from relationships",
+    ),
+  ).rejects.toThrow(/foreign key/);
+  for (const role of ["anon", "authenticated"]) {
+    await db.exec("set role " + role);
+    for (const t of [
+      "media_uploads",
+      "storage_reservations",
+      "media_assets",
+      "media_variants",
+      "media_comments",
+      "albums",
+      "gift_covers",
+    ])
+      await expect(db.exec("select * from bloom." + t)).rejects.toThrow(
+        /permission/,
+      );
+    await db.exec("reset role");
+  }
   await db.close();
 }, 30000);

@@ -25,6 +25,7 @@ export default async function Page({
       "profile",
       "notes",
     ].includes(page) &&
+    !/^memories\/(upload|albums(\/[a-f0-9-]{36})?)$/.test(page) &&
     !/^gifts\/(new|[a-f0-9-]{36}(\/edit)?)$/.test(page)
   )
     notFound();
