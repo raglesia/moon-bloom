@@ -739,7 +739,8 @@ export function Notifications({ home }: { home: Home }) {
           },
       );
       refresh();
-      if (go && n?.post)
+      if (go && n?.gift) router.push("/gifts/" + n.gift);
+      else if (go && n?.post)
         router.push(
           "/timeline/" + n.post + (n.reply ? "?comment=" + n.reply : ""),
         );
@@ -748,6 +749,10 @@ export function Notifications({ home }: { home: Home }) {
     }
   }
   const verbs: Record<string, string> = {
+    gift: "sent you a gift",
+    opened: "opened your gift",
+    "gift reaction": "reacted to a gift",
+    "gift comment": "commented on a gift",
     post: "shared a new moment",
     reaction: "reacted to a post",
     comment: "left a comment",
@@ -769,7 +774,7 @@ export function Notifications({ home }: { home: Home }) {
           <Avatar home={home} mine={false} />
           <div>
             <button onClick={() => read(n, true)}>
-              {n.post
+              {n.post || n.gift
                 ? home.partner.display_name + " " + verbs[n.kind]
                 : "This moment is no longer available."}
             </button>

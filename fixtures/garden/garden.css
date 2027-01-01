@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: linear-gradient(#94c9ed, #ffeecb 75%, #aad9c1);
+  display: grid;
+  place-items: center;
+  color: #163b59;
+  text-align: center;
+  font: 18px Georgia;
+}
+main {
+  padding: 18px;
+  max-width: 390px;
+}
+.moon {
+  margin: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  box-shadow: -13px 7px #fff6d0;
+}
+h1 {
+  font-weight: 400;
+  font-size: clamp(30px, 7vw, 44px);
+}
+p {
+  min-height: 48px;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: 44px Georgia;
+  color: #fff9bf;
+  text-shadow: 0 2px 4px #966429;
+  padding: 8px 16px;
+}
+button:hover,
+button:focus {
+  transform: translateY(-5px);
+}
+.field {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 44px;
+  margin: 55px auto 24px;
+}
+b {
+  background: #fff5e2;
+  padding: 20px 12px;
+  border-radius: 45%;
+  position: relative;
+}
+b:before,
+b:after {
+  position: absolute;
+  content: "";
+  top: -10px;
+  left: 0;
+  border: 14px solid transparent;
+  border-left-color: #fff5e2;
+  border-bottom-color: #fff5e2;
+}
+b:after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+i {
+  width: 5px;
+  height: 70px;
+  background: #518465;
+  transform-origin: bottom;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+i:last-child {
+  height: 54px;
+  animation-delay: -2s;
+}
+i:before {
+  display: block;
+  content: "";
+  background: #874727;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -10px;
+  box-shadow:
+    16px 0 #ffc235,
+    -16px 0 #ffc235,
+    0 16px #ffc235,
+    0 -16px #ffc235,
+    12px 12px #ffd95a,
+    -12px -12px #ffd95a,
+    -12px 12px #ffd95a,
+    12px -12px #ffd95a;
+}
+#letter {
+  font-size: 18px;
+  background: #174567;
+  color: white;
+  text-shadow: none;
+  padding: 15px 24px;
+  border-radius: 40px;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation: none;
+  }
+}

@@ -120,6 +120,7 @@ export type Post = Entry & {
 };
 export type Reply = Entry & { children: number; parent?: string };
 export type Notice = {
+  gift?: string | null;
   id: string;
   kind: string;
   post: string;

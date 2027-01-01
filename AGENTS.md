@@ -37,3 +37,7 @@ Keep /api/media server-only and no-store. Recheck identity, scoped membership an
 ## Our Timeline
 
 Keep /api/timeline private and no-store. Verify the current session before binding transaction-local membership in bloom. Keep drafts and bookmarks owner-only. Never join raw gifts into API responses. Preserve the statement-time projection, comment tombstones, version checks, one pin per author and immediately shared upload disclosure. Run the PostgreSQL role tests and inspect Timeline at all seven widths. Read docs/timeline.md and docs/notifications.md before extending the feed.
+
+## Interactive website gifts
+
+Keep ZIP hosting local until separate security review. Use synthetic fixtures. Never log launch URLs or give uploaded code the application origin. See [hosting gates](docs/gift-hosting.md).

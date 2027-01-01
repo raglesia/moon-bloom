@@ -44,3 +44,7 @@ Read the [R2 setup guide](docs/cloudflare-r2-setup.md), [storage lifecycle](docs
 ## Phase 4 · Our Timeline
 
 Open /timeline for posts, photos, delivered gifts, reactions and threaded replies. /timeline/drafts and /timeline/saved belong to the signed-in partner. /notifications tracks activity. Uploads become shared Memories immediately, including uploads made while drafting. See [Timeline](docs/timeline.md), [notifications](docs/notifications.md) and [desktop and mobile screenshots](docs/screens/timeline/README.md).
+
+## Interactive website gifts
+
+Run npm run preview with Python 3.14 to try the fictional garden ZIP. See the [upload guide](docs/gift-website-guide.md). See [hosting gates](docs/gift-hosting.md).

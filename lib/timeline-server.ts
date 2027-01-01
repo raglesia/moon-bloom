@@ -69,7 +69,7 @@ export async function timeline(c: Context, x: Cmd) {
       )[0];
     if (op === "alerts")
       return page(
-        await q`select n.id,n.kind,n.seen,n.created_at::text stamp,n.reply,case when n.reply is null or exists(select from timeline_comments t where t.id=n.reply and t.body is not null) then n.post end post from notifications n where home=${h} and owner_id=${m} and (${!x.cursor} or (created_at,id)<(${x.cursor?.[0]}::timestamptz,${x.cursor?.[1]}::uuid)) order by created_at desc,id desc limit 11`,
+        await q`select n.id,n.kind,n.seen,n.created_at::text stamp,n.reply,to_jsonb(n)->>'gift' as gift,case when n.reply is null or exists(select from timeline_comments t where t.id=n.reply and t.body is not null) then n.post end post from notifications n where home=${h} and owner_id=${m} and (${!x.cursor} or (created_at,id)<(${x.cursor?.[0]}::timestamptz,${x.cursor?.[1]}::uuid)) order by created_at desc,id desc limit 11`,
       );
     if (op === "read") {
       await q`update notifications set seen=true where home=${h} and owner_id=${m} and (${!id} or id=${id})`;

@@ -28,3 +28,7 @@ Use a disposable staging project first. The preview runs with no provider accoun
 Schedule a trusted runner every 15 minutes to POST `/api/media?cleanup=1` over HTTPS with an Authorization header containing Bearer and a random MEDIA_CLEANUP_SECRET of at least 32 characters. Keep secrets out of URLs and logs. Alert on non-200 responses or nonzero failed counts. The job processes batches of up to 50 expired uploads and 50 purges. Repeat until the backlog clears. Review bucket object counts, bytes and Class A/B operations against application usage. Configure provider billing alerts separately.
 
 Back up the private schema and approved objects together using encrypted, access-controlled backups in a separate failure domain. Record a common snapshot time. Rehearse recovery in isolation, reconcile each variant with stored length and reapply deletions before reopening access. Restrict backup retention and include restored copies in deletion procedures.
+
+## Interactive website gifts
+
+Reserve separate quarantine and approved buckets per environment. Do not bind personal media to the gift reader. See [hosting gates](gift-hosting.md).

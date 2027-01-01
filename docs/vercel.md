@@ -27,3 +27,7 @@ R2 public access stays disabled. Retain the one-day quarantine/ expiry rule. Pro
 ```
 
 The quarantine rule does not release database reservations. [Hobby cron](https://vercel.com/docs/cron-jobs/usage-and-pricing) cannot provide the required 15-minute interval. Use an approved private scheduler following [cleanup instructions](cloudflare-r2-setup.md#operations). Never put the bearer value in a URL or PR workflow. Verify backlog and failed counts. No scheduler is installed by this repository.
+
+## Interactive website gifts
+
+Keep GIFT_SITE_HOSTING off in preview and production. Never process archives inside a Vercel function. See [hosting gates](gift-hosting.md).

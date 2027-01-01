@@ -23,3 +23,7 @@ Treat the dedicated PostgreSQL login, cleanup bearer and scoped R2 key as server
 ## Social feed
 
 The backend role is trusted to bind identity. Never accept SQL, actor, recipient or home IDs as client identity. Authenticate every request, including polling, before setting transaction-local values. Enforce ownership in both queries and RLS. Post IDs are private locators, never access tokens. Treat all content as plain text. Redact request bodies and do not cache feeds. Keep notification payloads reference-only. Test revoked membership and scheduled gift boundaries across sessions. See [Timeline privacy](timeline.md).
+
+## Interactive website gifts
+
+Treat all uploaded JavaScript as hostile. Sandbox scripts without same-origin access. Keep grant paths out of diagnostics. See [hosting gates](gift-hosting.md).

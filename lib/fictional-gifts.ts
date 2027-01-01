@@ -76,6 +76,7 @@ export function fictional(key: string, cmd?: Command): Shelf {
     else if (op === "edit" && data && g.author_id === "1") {
       if (available(g) && (data.draft || data.unlock_at)) throw Error();
       Object.assign(g, data, {
+        version: data.version,
         unlock_at: available(g) ? g.unlock_at : data.unlock_at || now,
       });
     } else if (op === "delete" && g.author_id === "1")

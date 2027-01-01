@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { X, ExternalLink, RotateCcw } from "lucide-react";
+import Link from "next/link";
 import { GiftCover } from "../media-tools";
 import { Art } from "./art";
 import { Button } from "../ui/button";
@@ -11,12 +12,14 @@ export function Opening({
   onOpen,
   onClose,
   website,
+  previewSite,
 }: {
   gift: Details & { id?: string };
   sender: string;
   onOpen?: () => Promise<boolean>;
   onClose: () => void;
   website?: string;
+  previewSite?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [stage, set] = useState<
@@ -69,6 +72,18 @@ export function Opening({
           <>
             <h2>{gift.title}</h2>
             <p className="personal">{gift.message}</p>
+            {previewSite && (
+              <Button type="button" onClick={previewSite}>
+                Open Website
+              </Button>
+            )}
+            {gift.version && gift.id && (
+              <Button asChild>
+                <Link href={"/gifts/" + gift.id + "/experience"}>
+                  Open Website
+                </Link>
+              </Button>
+            )}
             {website && (
               <Button asChild>
                 <a target="_blank" rel="noopener noreferrer" href={website}>
