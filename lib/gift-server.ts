@@ -1,4 +1,5 @@
 import "server-only";
+import { activate, ready, ensure } from "./website-server";
 import { cookies } from "next/headers";
 import { member } from "./server";
 import { preview } from "./core";
@@ -18,7 +19,19 @@ export async function shelf(
   ctx: Awaited<ReturnType<typeof access>>,
   cmd?: Command,
 ): Promise<Shelf> {
-  if (!ctx.db) return fictional(ctx.key, cmd);
+  if (!ctx.db) {
+    if (cmd?.data?.version) ready(ctx.key, cmd.id, cmd.data.version);
+    if (cmd?.op === "edit") {
+      const old = fictional(ctx.key).items.find((i) => i.id === cmd.id);
+      if (old?.state === "available" && old.version !== cmd.data?.version)
+        ensure(cmd.confirmReplacement);
+    }
+    const result = fictional(ctx.key, cmd);
+    if (cmd && ["create", "edit", "delete"].includes(cmd.op))
+      activate(ctx.key, cmd.id, cmd.data?.version, cmd.op === "delete");
+    return result;
+  }
+  if (cmd?.data?.version) throw Error("Hosting disabled");
   if (cmd) {
     const { error } = await ctx.db.rpc("gift_write", {
       op: cmd.op,

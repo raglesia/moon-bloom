@@ -10,6 +10,7 @@ import {
   type Command,
 } from "@/lib/gifts";
 import { checkWebsite } from "@/app/gift-actions";
+import { WebsiteChoice, UploadWebsite, WebsitePreview } from "./website";
 import { Art } from "./art";
 import { Opening } from "./opening";
 import { Button } from "../ui/button";
@@ -81,6 +82,8 @@ export function Editor({
       unlock_at: null,
     },
   );
+  const [upload, choose] = useState(!!g?.version),
+    [viewer, view] = useState(false);
   const [mode, select] = useState(
     g?.state === "scheduled"
       ? "Schedule for Later"
@@ -126,9 +129,11 @@ export function Editor({
   }
   async function next() {
     if (!form.title.trim()) return warn("Add a title before continuing.");
-    if (step === 1 && form.url && !(await validate())) return;
+    if (step === 1 && upload && !form.version)
+      return warn("Upload and select a ready website first.");
+    if (step === 1 && !upload && form.url && !(await validate())) return;
     if (step === 3) {
-      if (!draft && (!form.message.trim() || !safe))
+      if (!draft && (!form.message.trim() || (!safe && !form.version)))
         return warn(
           "To publish, add a personal message in step 1 and an approved website in step 2.",
         );
@@ -136,10 +141,20 @@ export function Editor({
         return warn("Choose a valid, unambiguous local time.");
     }
     if (step < 4) return move(step + 1);
+    const confirmReplacement =
+      g?.state === "available" && g.version !== form.version;
+    if (
+      confirmReplacement &&
+      !confirm(
+        "Replace this delivered website? Existing website sessions will expire.",
+      )
+    )
+      return;
     await send({
+      confirmReplacement,
       op: g ? "edit" : "create",
       id,
-      data: { ...form, url: safe, draft, unlock_at: instant },
+      data: { ...form, url: upload ? "" : safe, draft, unlock_at: instant },
     });
   }
   return (
@@ -218,46 +233,68 @@ export function Editor({
         </>
       ) : step === 1 ? (
         <>
-          <label>
-            Website URL
-            <input
-              type="url"
-              value={form.url}
-              maxLength={2048}
-              placeholder={
-                home.demo
-                  ? "https://example.com/"
-                  : "https://your-site.vercel.app/"
-              }
-              onChange={(e) => {
-                approve("");
-                update({ url: e.target.value });
-              }}
-              disabled={checking}
+          <WebsiteChoice
+            enabled={!!home.demo && !checking}
+            upload={upload}
+            choose={(b) => {
+              if (b === upload || checking) return;
+              choose(b);
+              approve("");
+              update({ version: undefined, url: "" });
+              warn("");
+            }}
+          />
+          {upload ? (
+            <UploadWebsite
+              gift={id}
+              selected={form.version}
+              select={(version) => update({ version })}
+              working={check}
             />
-          </label>
-          <p>
-            Only approved HTTPS sites can open. Public websites remain
-            accessible by direct URL before delivery. The external host can see
-            visits. Never paste private links or tokens.
-          </p>
-          <small>
-            {home.demo ? "Preview allows example.com only. " : ""}Leave blank
-            for an unfinished draft.
-          </small>
-          {safe ? (
-            <a href={safe} target="_blank" rel="noopener noreferrer">
-              Preview {new URL(safe).hostname} in new tab <ExternalLink />
-            </a>
           ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={checking || !form.url}
-              onClick={() => void validate()}
-            >
-              Check website
-            </Button>
+            <>
+              <label>
+                Website URL
+                <input
+                  type="url"
+                  value={form.url}
+                  maxLength={2048}
+                  placeholder={
+                    home.demo
+                      ? "https://example.com/"
+                      : "https://your-site.vercel.app/"
+                  }
+                  onChange={(e) => {
+                    approve("");
+                    update({ url: e.target.value });
+                  }}
+                  disabled={checking}
+                />
+              </label>
+              <p>
+                Only approved HTTPS sites can open. Public websites remain
+                accessible by direct URL before delivery. The external host can
+                see visits. Never paste private links or tokens.
+              </p>
+              <small>
+                {home.demo ? "Preview allows example.com only. " : ""}Leave
+                blank for an unfinished draft.
+              </small>
+              {safe ? (
+                <a href={safe} target="_blank" rel="noopener noreferrer">
+                  Preview {new URL(safe).hostname} in new tab <ExternalLink />
+                </a>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={checking || !form.url}
+                  onClick={() => void validate()}
+                >
+                  Check website
+                </Button>
+              )}
+            </>
           )}
         </>
       ) : step === 2 ? (
@@ -329,7 +366,20 @@ export function Editor({
           </p>
           <p>{form.description}</p>
           <p className="personal">{form.message}</p>
-          <b>{safe ? new URL(safe).hostname : "No website yet"}</b>
+          {form.version ? (
+            <Button type="button" onClick={() => view(true)}>
+              Preview website
+            </Button>
+          ) : (
+            <b>{safe ? new URL(safe).hostname : "No website yet"}</b>
+          )}
+          {viewer && form.version && (
+            <WebsitePreview
+              gift={id}
+              version={form.version}
+              close={() => view(false)}
+            />
+          )}
           <p>
             Cover · {themes[form.cover]}
             <br />
@@ -374,12 +424,27 @@ export function Editor({
                   : "Continue"}
         </Button>
       </header>
+      {viewer && step !== 4 && form.version && (
+        <WebsitePreview
+          gift={id}
+          version={form.version}
+          close={() => view(false)}
+        />
+      )}
       {preview && (
         <Opening
-          gift={form}
+          gift={{ ...form, id: undefined }}
           sender={home.me.display_name}
           onClose={() => show(false)}
           website={safe}
+          previewSite={
+            form.version
+              ? () => {
+                  show(false);
+                  view(true);
+                }
+              : undefined
+          }
         />
       )}
     </form>

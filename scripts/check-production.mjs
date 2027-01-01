@@ -12,6 +12,7 @@ const server = spawn(
       ...process.env,
       NODE_ENV: "production",
       CHAPTER_PREVIEW: "1",
+      GIFT_SITE_HOSTING: "local",
       SUPABASE_URL: "",
       SUPABASE_PUBLISHABLE_KEY: "",
     },
@@ -68,6 +69,7 @@ try {
     "/profile",
     "/gifts",
     "/gifts/new",
+    "/gifts/00000000-0000-4000-8000-000000000000/experience",
     "/visit/00000000-0000-4000-8000-000000000000",
   ]) {
     const res = await fetch(origin + path, opts);
@@ -79,6 +81,11 @@ try {
     assert.match(res.headers.get("cache-control"), /no-store/);
     assert.match(res.headers.get("x-robots-tag"), /noindex/);
   }
+  assert.equal(
+    (await fetch(origin + "/api/gift-sites", { ...opts, method: "POST" }))
+      .status,
+    404,
+  );
   console.log(
     "Production rejected preview flag and cookie on all protected routes tested.",
   );

@@ -16,8 +16,13 @@ export async function gifts(
     const cmd = command.parse(input),
       { op, data, value, comment } = cmd;
     if (op === "create" || op === "edit") {
-      if (!data || (!data.draft && (!data.message || !data.url)))
+      if (
+        !data ||
+        (!data.draft && (!data.message || (!data.url && !data.version)))
+      )
         return fail("Add your title, message and approved website.");
+      if (data.version && (!ctx.key || data.url))
+        return fail("Choose one available website.");
       if (data.url) {
         const safe = approved(data.url, ctx.hosts);
         if (!safe) return fail("Choose an approved HTTPS website.");

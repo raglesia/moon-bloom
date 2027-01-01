@@ -31,6 +31,7 @@ import {
   owns,
   note,
 } from "@/lib/core";
+import { WebsiteUsage } from "./gifts/website";
 import { Timeline, Notifications } from "./timeline";
 import { Watch } from "./social";
 import type { Limits } from "@/lib/timeline";
@@ -432,6 +433,7 @@ export default function Dashboard({
                       ))}
                     </div>
                     <Storage />
+                    {demo && <WebsiteUsage />}
                   </section>
                 ) : (
                   <section className="soon">

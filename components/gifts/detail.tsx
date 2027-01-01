@@ -71,6 +71,13 @@ export function Detail({
         {(mine || g.opened) && (
           <>
             <p className="personal">{g.message}</p>
+            {g.version && (
+              <Button asChild>
+                <Link href={"/gifts/" + g.id + "/experience"}>
+                  {mine ? "Preview website" : "Open Website"}
+                </Link>
+              </Button>
+            )}
             {site && (
               <>
                 <Button asChild>

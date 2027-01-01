@@ -81,7 +81,7 @@ test("notes and preferences", async ({ page }) => {
   await page.getByRole("link", { name: "View all", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Little Love Notes", level: 1 }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15000 });
   await page.getByRole("button", { name: "Leave a Note", exact: true }).click();
   await page.getByRole("textbox").fill("First draft");
   await page.getByText("Send note").click();

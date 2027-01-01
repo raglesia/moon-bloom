@@ -29,7 +29,7 @@ export default async function Page({
     page !== "profile/partner" &&
     !/^timeline\/(saved|drafts|new|[a-f0-9-]{36})$/.test(page) &&
     !/^memories\/(upload|albums(\/[a-f0-9-]{36})?)$/.test(page) &&
-    !/^gifts\/(new|[a-f0-9-]{36}(\/edit)?)$/.test(page)
+    !/^gifts\/(new|[a-f0-9-]{36}(\/(edit|experience))?)$/.test(page)
   )
     notFound();
   return (

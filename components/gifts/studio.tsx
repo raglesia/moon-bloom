@@ -20,6 +20,7 @@ import {
 import type { Home } from "@/lib/core";
 import { GiftCover } from "../media-tools";
 import { Art } from "./art";
+import { Experience } from "./website";
 import { Editor } from "./editor";
 import { Detail } from "./detail";
 import { Button } from "../ui/button";
@@ -208,7 +209,10 @@ export function Studio({ home, page }: { home: Home; page: string }) {
   );
   if (
     creating ||
-    (edit && found && found.state !== "locked" && found.author_id === me)
+    (edit === "edit" &&
+      found &&
+      found.state !== "locked" &&
+      found.author_id === me)
   )
     return (
       <div className="studio">
@@ -221,6 +225,18 @@ export function Studio({ home, page }: { home: Home; page: string }) {
         />
         {alert}
       </div>
+    );
+  if (
+    edit === "experience" &&
+    found &&
+    found.state !== "locked" &&
+    found.version
+  )
+    return (
+      <Experience
+        gift={found.id}
+        version={found.author_id === me ? found.version : undefined}
+      />
     );
   if (id)
     return (

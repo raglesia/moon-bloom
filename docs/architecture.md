@@ -23,3 +23,7 @@ The App Router serves /memories, /memories/upload and album routes inside the ex
 ## Timeline and profiles
 
 The existing dashboard hosts the feed, profile timelines and notifications. app/api/timeline/route.ts accepts same-origin JSON commands validated in lib/timeline.ts. lib/timeline-server.ts uses scoped transactions from lib/media-db.ts. The client reuses the existing upload pipeline, viewer, face and gift cover components. Visible-tab polling checks only the latest published ID and unread count. See [Timeline design](timeline.md) and [notification delivery](notifications.md).
+
+## Interactive website gifts
+
+The loopback coordinator, disposable Python inspector and isolated asset handler separate untrusted content from the application. See [hosting gates](gift-hosting.md).

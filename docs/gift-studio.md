@@ -8,9 +8,9 @@ Schedule in the relationship timezone. The app converts local time to UTC and re
 
 Available gifts support a reaction per partner and comments up to 500 characters. Select an active reaction to remove it. Only comment authors can revise or delete their own text. Deleting the entire gift also deletes its discussion.
 
-Approve exact hostnames using [database setup](database.md#gift-studio). External pages open separately with noopener and noreferrer. A website can still be accessed independently through its public address. There is no embedded viewer or upload endpoint.
+Approve exact hostnames using [database setup](database.md#gift-studio). External pages open separately with noopener and noreferrer. A website can still be accessed independently through its public address. External sites never use the embedded viewer. ZIP uploads are restricted to local fictional preview.
 
-## Future isolated ZIP hosting
+## Isolated ZIP hosting requirements
 
 The following design is reserved for a later phase. Do not accept or execute archives yet.
 
@@ -32,3 +32,7 @@ Require a root index.html and a narrow static asset allowlist. Validate types, s
 ## External websites
 
 Parse HTTPS URLs with a standard URL parser. Reject credentials, nonstandard ports, local names, private or reserved addresses and non-allowlisted hosts. Do not fetch arbitrary URLs on the server. If previews are later required, isolate egress and validate every DNS result and redirect. Default to a clearly labeled external link with noopener and noreferrer after unlock. Only embed explicitly reviewed providers that permit framing and work under the sandbox. Respect CSP and X-Frame-Options. Never proxy around a provider restriction. Third parties can observe visitors and public URLs cannot be made private by scheduling a link.
+
+## Interactive website gifts
+
+The local fictional workflow now supports an isolated static ZIP experience. See the [creator guide](gift-website-guide.md). External links remain the deployed option. See [hosting gates](gift-hosting.md).

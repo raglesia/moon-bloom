@@ -1,0 +1,10 @@
+{
+ "name":"moon-bloom-gift-reader-staging",
+ "main":"edge.ts",
+ "compatibility_date":"2026-01-01",
+ "workers_dev":false, "preview_urls":false,
+ "observability":{"enabled":false},
+ "vars":{"APP_ORIGIN":"https://app.example.invalid","SITE_DOMAIN":"gifts.example.invalid"},
+ "routes":[{"pattern":"*.gifts.example.invalid/*","zone_name":"example.invalid"}],
+ "services":[{"binding":"AUTHORITY","service":"moon-bloom-gift-authority-staging"},{"binding":"PUBLISHED","service":"moon-bloom-gift-reader-internal-staging"}]
+}

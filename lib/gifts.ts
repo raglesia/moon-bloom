@@ -27,6 +27,7 @@ export const reactions = [
 ] as const;
 const art = z.number().int().min(0).max(5);
 export const details = z.object({
+  version: z.uuid().optional(),
   title: z.string().trim().min(1).max(90),
   description: z.string().trim().max(240),
   message: z.string().trim().max(2000),
@@ -67,6 +68,7 @@ export const command = z.object({
   ]),
   id: z.uuid(),
   data: details.optional(),
+  confirmReplacement: z.boolean().optional(),
   value: z.string().trim().max(500).optional(),
   comment: z.uuid().optional(),
 });

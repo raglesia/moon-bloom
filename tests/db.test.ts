@@ -116,5 +116,62 @@ test("migration, provisioning, membership, RLS and authorship", async () => {
     );
     await db.exec("reset role");
   }
+  await db.exec(
+    readFileSync("supabase/migrations/202701030001_gift_websites.sql", "utf8"),
+  );
+  for (const role of ["anon", "authenticated", "bloom_backend"]) {
+    await db.exec("set role " + role);
+    for (const t of [
+      "website_files",
+      "website_grants",
+      "website_uploads",
+      "website_active",
+      "website_versions",
+    ])
+      await expect(db.exec("select * from bloom." + t)).rejects.toThrow(
+        /permission/,
+      );
+    await db.exec("reset role");
+  }
+  await db.exec(`insert into gifts select '${c}',id,'${a}','${b}','Garden','','Hi','Other','https://example.com',0,0,null,false,true,now()+interval '1 day' from relationships;
+insert into bloom.website_uploads values('${a}','${c}','${a}',100,'reserved',now()+interval '10 minutes');
+select bloom.website_publish('${a}','garden','{}',jsonb_build_array(jsonb_build_object('path','index.html','mime','text/html','digest',repeat('a',64),'bytes',10)));
+select bloom.website_publish('${a}','garden','{}','[]');
+insert into bloom.website_active values('${c}','${a}');
+insert into bloom.website_grants values(sha256('one'),'${a}','${b}',false,false,now()+interval '30 seconds');`);
+  const exchange = async () =>
+    (
+      await db.query(
+        "select bloom.website_exchange('garden',sha256('one'),sha256('two')) ok",
+      )
+    ).rows;
+  expect(await exchange()).toEqual([{ ok: false }]);
+  await db.exec(`update gifts set unlock_at=now() where id='${c}';
+insert into gift_openings(gift_id) values ('${c}') on conflict do nothing;
+insert into gift_reactions values('${c}','${b}','Heart');
+update gift_reactions set reaction='Happy' where gift_id='${c}'`);
+  expect(
+    (await db.query(`select kind from bloom.notifications where gift='${c}'`))
+      .rows,
+  ).toHaveLength(3);
+  expect(await exchange()).toEqual([{ ok: true }]);
+  expect(await exchange()).toEqual([{ ok: false }]);
+  const assets = async (host = "garden") =>
+    (
+      await db.query(
+        "select * from bloom.website_asset($1,sha256('two'),'index.html')",
+        [host],
+      )
+    ).rows;
+  expect(await assets()).toHaveLength(1);
+  expect(await assets("other")).toHaveLength(0);
+  await db.exec(
+    "update bloom.website_grants set expires=now()-interval '1 second'",
+  );
+  expect(await assets()).toHaveLength(0);
+  await db.exec("delete from bloom.website_active");
+  expect(
+    (await db.query("select * from bloom.website_grants")).rows,
+  ).toHaveLength(0);
   await db.close();
 }, 30000);

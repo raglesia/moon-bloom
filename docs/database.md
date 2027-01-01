@@ -44,3 +44,7 @@ The group can read and write all media for this two-person installation. The app
 ## Phase 4
 
 Apply [202701020001_timeline.sql](../supabase/migrations/202701020001_timeline.sql) once after Memories. Require PostgreSQL 15+ and a reviewed backup. Run the migration as the migration owner. Keep bloom private and the application login restricted to bloom_backend. Verify all six new tables have RLS. Test both partners and an unrelated user with separate sessions. Check that transaction-local bloom.actor and bloom.home clear after commit and rollback. See [the model](timeline.md).
+
+## Interactive website gifts
+
+Review 202701030001_gift_websites.sql after Timeline. Private website metadata and single-use exchanges are denied to client roles. No production migration has been applied for this feature. See [hosting gates](gift-hosting.md).

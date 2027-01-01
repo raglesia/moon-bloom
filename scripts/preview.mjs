@@ -23,6 +23,7 @@ spawn(
     stdio: "inherit",
     env: {
       ...process.env,
+      GIFT_SITE_HOSTING: "local",
       CHAPTER_PREVIEW: "1",
       MEDIA_DATABASE_URL: "",
       MEDIA_DATABASE_CA_PEM: "",
