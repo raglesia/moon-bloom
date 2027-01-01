@@ -25,6 +25,7 @@ spawn(
       ...process.env,
       CHAPTER_PREVIEW: "1",
       MEDIA_DATABASE_URL: "",
+      MEDIA_DATABASE_CA_PEM: "",
       R2_ACCESS_KEY_ID: "",
       R2_SECRET_ACCESS_KEY: "",
       MEDIA_CLEANUP_SECRET: "",

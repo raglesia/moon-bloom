@@ -1,5 +1,6 @@
 import "server-only";
 import postgres from "postgres";
+import { databaseTls } from "./database-tls";
 import type { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
 import { cookies } from "next/headers";
@@ -54,17 +55,21 @@ export async function transaction<T>(fn: (q: Query) => Promise<T>): Promise<T> {
     );
   }
   check(process.env.MEDIA_DATABASE_URL, "Storage unavailable.");
-  const pool = (g.mediaPool ??= postgres(process.env.MEDIA_DATABASE_URL, {
-    ssl: "verify-full",
+  const pool = (g.mediaPool ??= createPool(process.env.MEDIA_DATABASE_URL));
+  return pool.begin((tx) =>
+    run(async (s, a) => tx.unsafe(s, a as string[])),
+  ) as Promise<T>;
+}
+function createPool(connection: string) {
+  const config = databaseTls(connection, process.env.MEDIA_DATABASE_CA_PEM);
+  return postgres(config.connection, {
+    ssl: config.ssl,
     prepare: false,
     max: process.env.VERCEL ? 2 : 4,
     idle_timeout: 20,
     connect_timeout: 12,
     onnotice: () => {},
-  }));
-  return pool.begin((tx) =>
-    run(async (s, a) => tx.unsafe(s, a as string[])),
-  ) as Promise<T>;
+  });
 }
 export async function context() {
   if (preview()) {

@@ -14,6 +14,8 @@ Set APP_URL and Supabase Site URL to https://moon-bloom.vercel.app and allow htt
 
 ## Runtime
 
+Set MEDIA_DATABASE_CA_PEM as a sensitive Production-only variable containing the trusted Supabase root certificate in multiline PEM format. Never paste a private key. Verify the certificate against the project's trusted CA before rotation. The server removes the local sslrootcert path in memory and verifies the certificate chain and database hostname. Local development can keep the existing verify-full URL with its ignored CA file. Redeploy after rotation and verify Memories and Timeline with a member account. No migration is needed. Rolling back to ff4bd52 or e8f8b0d restores the missing-file failure on Vercel. Prefer a forward fix.
+
 The [Hobby function limits](https://vercel.com/docs/functions/limitations) include 2 GB of memory, one vCPU, 300 seconds and a standard 250 MB uncompressed bundle limit. Keep request bodies below 4.5 MB. Send signed PUTs directly to private R2. Stream authenticated downloads and byte ranges through Node. Keep Sharp external and limit image processing to one task per process. Separate instances may overlap. Database transactions and reservations enforce shared limits. The TLS Supabase pooler uses two connections per Vercel process with a 20-second idle timeout. Monitor aggregate connections.
 
 Keep new video uploads disabled. Buffered video, temporary files and FFmpeg can exceed memory, writable scratch space or time. Use [a separate bounded processor](media-processing.md) with patched Linux binaries and durable job state before enabling new video on another host. Never depend on local persistence or work continuing after a response.
