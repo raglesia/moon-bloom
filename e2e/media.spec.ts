@@ -141,7 +141,7 @@ test("batch publishing, video range and private preview sessions", async ({
   await page.getByLabel("Profile photo").setInputFiles("fixtures/sunset.jpg");
   await expect(page.getByAltText("Preview")).toBeVisible();
   await page.getByText("Save picture").click();
-  await expect(page.locator(".avatar img")).toBeVisible();
+  await expect(page.locator(".profileIntro .avatar img")).toBeVisible();
   await page.getByText("Remove picture").click();
   await expect(page.locator(".avatar img")).toHaveCount(0);
 });

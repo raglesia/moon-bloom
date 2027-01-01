@@ -4,6 +4,7 @@ import "@fontsource-variable/dm-sans/index.css";
 import "./globals.css";
 import "./studio.css";
 import "./media.css";
+import "./timeline.css";
 export const metadata = {
   title: appName,
   robots: { index: false, follow: false },

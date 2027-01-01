@@ -106,5 +106,15 @@ test("migration, provisioning, membership, RLS and authorship", async () => {
       );
     await db.exec("reset role");
   }
+  await db.exec(
+    readFileSync("supabase/migrations/202701020001_timeline.sql", "utf8"),
+  );
+  for (const role of ["anon", "authenticated"]) {
+    await db.exec("set role " + role);
+    await expect(db.exec("select * from bloom.timeline_posts")).rejects.toThrow(
+      /permission/,
+    );
+    await db.exec("reset role");
+  }
   await db.close();
 }, 30000);

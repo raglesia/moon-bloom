@@ -38,3 +38,7 @@ See [Gift Studio](docs/gift-studio.md) for the workflow and [screenshots](docs/s
 Open /memories in fictional preview for photos, videos, albums, comments, favorites and Recently Deleted. Try /memories/upload with synthetic files. Settings shows storage. Profile supports square portraits. Customize gift covers on a saved gift. Preview stores media on the temporary local server, isolated by login.
 
 Read the [R2 setup guide](docs/cloudflare-r2-setup.md), [storage lifecycle](docs/media-storage.md), [processing requirements](docs/media-processing.md) and [screenshot index](docs/screens/media/README.md). No provider is needed for preview.
+
+## Phase 4 · Our Timeline
+
+Open /timeline for posts, photos, delivered gifts, reactions and threaded replies. /timeline/drafts and /timeline/saved belong to the signed-in partner. /notifications tracks activity. Uploads become shared Memories immediately, including uploads made while drafting. See [Timeline](docs/timeline.md), [notifications](docs/notifications.md) and [desktop and mobile screenshots](docs/screens/timeline/README.md).

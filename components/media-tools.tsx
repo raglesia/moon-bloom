@@ -75,7 +75,7 @@ export function Storage() {
     </div>
   );
 }
-async function send(
+export async function send(
   file: File,
   meta: object,
   signal: AbortSignal,

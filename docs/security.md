@@ -19,3 +19,7 @@ Only approve HTTPS sites you control and have reviewed, including their redirect
 ## Media boundary
 
 Treat the dedicated PostgreSQL login, cleanup bearer and scoped R2 key as server secrets. The login is trusted across the whole media schema. Restrict its network use. Only temporary quarantine PUT grants reach the browser. A grant can be reused for 15 minutes on that key. Delete late writes with the quarantine lifecycle. Reads are streamed with current authorization and no-store. Already transferred bytes and in-flight streams cannot be recalled. Cap request sizes and rates at ingress. Isolate native processing and redact request bodies, signed URLs, cookies, and media identifiers. See [access and cleanup](media-storage.md).
+
+## Social feed
+
+The backend role is trusted to bind identity. Never accept SQL, actor, recipient or home IDs as client identity. Authenticate every request, including polling, before setting transaction-local values. Enforce ownership in both queries and RLS. Post IDs are private locators, never access tokens. Treat all content as plain text. Redact request bodies and do not cache feeds. Keep notification payloads reference-only. Test revoked membership and scheduled gift boundaries across sessions. See [Timeline privacy](timeline.md).

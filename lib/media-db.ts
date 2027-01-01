@@ -17,7 +17,7 @@ export type Query = (
   ...args: unknown[]
 ) => Promise<Row[]>;
 const g = globalThis as typeof globalThis & {
-  mediaDemoV3?: Promise<PGlite>;
+  mediaDemoV4?: Promise<PGlite>;
   mediaPool?: postgres.Sql;
 };
 async function demo() {
@@ -28,6 +28,12 @@ async function demo() {
   );
   await db.exec(
     await readFile("supabase/migrations/202701010001_memories.sql", "utf8"),
+  );
+  await db.exec(
+    "create table public.gifts(id uuid primary key,relationship_id uuid,author_id uuid,recipient_id uuid,title text,cover smallint,occasion date,draft boolean,unlock_at timestamptz)",
+  );
+  await db.exec(
+    await readFile("supabase/migrations/202701020001_timeline.sql", "utf8"),
   );
   return db;
 }
@@ -42,7 +48,7 @@ export async function transaction<T>(fn: (q: Query) => Promise<T>): Promise<T> {
     return fn(q);
   }
   if (preview()) {
-    const db = await (g.mediaDemoV3 ??= demo());
+    const db = await (g.mediaDemoV4 ??= demo());
     return db.transaction((tx) =>
       run(async (s, a) => (await tx.query<Row>(s, a)).rows),
     );

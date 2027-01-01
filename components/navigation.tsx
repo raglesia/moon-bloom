@@ -1,5 +1,6 @@
 "use client";
 import { Face } from "./media-tools";
+import { Badge } from "./social";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -63,6 +64,7 @@ export function Navigation({
       {key === "profile" ? <Face initial="" /> : null}
       <Icon />
       {title(key)}
+      {key === "notifications" && <Badge />}
     </Link>
   ));
   const exit = (
@@ -96,9 +98,10 @@ export function Navigation({
           Create
         </button>
         {links[2]}
-        <button onClick={() => ref.current?.showModal()}>
+        <button aria-label="More" onClick={() => ref.current?.showModal()}>
           <Ellipsis />
           More
+          <Badge />
         </button>
       </nav>
       <dialog ref={menu} aria-label="Create">
@@ -109,6 +112,10 @@ export function Navigation({
           </button>
         </header>
         <nav>
+          <Link href="/timeline/new" onClick={() => menu.current?.close()}>
+            <Plus />
+            Create Post
+          </Link>
           <Link href="/memories/upload" onClick={() => menu.current?.close()}>
             <Images />
             Upload Memories

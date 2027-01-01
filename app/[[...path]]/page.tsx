@@ -1,3 +1,4 @@
+import { settings } from "@/lib/timeline-server";
 import { loadHome } from "@/lib/server";
 import Dashboard from "@/components/dashboard";
 import { localDate } from "@/lib/core";
@@ -25,6 +26,8 @@ export default async function Page({
       "profile",
       "notes",
     ].includes(page) &&
+    page !== "profile/partner" &&
+    !/^timeline\/(saved|drafts|new|[a-f0-9-]{36})$/.test(page) &&
     !/^memories\/(upload|albums(\/[a-f0-9-]{36})?)$/.test(page) &&
     !/^gifts\/(new|[a-f0-9-]{36}(\/edit)?)$/.test(page)
   )
@@ -33,6 +36,7 @@ export default async function Page({
     <Dashboard
       key={page}
       page={page}
+      limits={settings()}
       initial={home}
       time={localDate(new Date(), home.zone)}
     />

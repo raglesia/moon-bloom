@@ -11,6 +11,10 @@ test("protected routes and recovery", async ({ page }) => {
     "/profile",
     "/settings",
     "/timeline",
+    "/timeline/saved",
+    "/notifications",
+    "/timeline/drafts",
+    "/profile/partner",
     "/gifts",
     "/gifts/new",
   ]) {

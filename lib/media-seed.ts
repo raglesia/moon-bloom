@@ -1,3 +1,4 @@
+import { seedTimeline } from "./timeline-seed";
 import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { storage, key } from "./media-storage";
@@ -63,4 +64,5 @@ export async function seed(q: Query, { home, me }: Context) {
     if (!i)
       await q`insert into media_comments(home,owner_id,asset,body) values(${home},${other},${id},'Can we go back here someday?')`;
   }
+  await seedTimeline(q, { home, me, zone: "Asia/Manila" }, other);
 }

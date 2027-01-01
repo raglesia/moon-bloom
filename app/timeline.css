@@ -1,0 +1,727 @@
+.flow,
+.accountForm {
+  width: min(100%, 690px);
+  margin-inline: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+}
+.shell main:has(> .flow) {
+  width: 100%;
+  align-content: start;
+}
+.flow header,
+.streamTabs,
+.byline,
+.postTools,
+.postActions,
+.notice,
+.publish,
+.peek,
+.sharedGift,
+.giftTile,
+.findPosts,
+.reactor,
+.whoReacted,
+.occasion,
+.moods {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flow header,
+.postTools,
+.moods,
+.postActions,
+.notice {
+  flex-wrap: wrap;
+}
+.streamTabs a,
+.postTools button,
+.postActions button,
+.byline button,
+.flow summary,
+.writeLink,
+.publish button,
+.reactor button,
+.timelinePeek header a,
+.notice button,
+.moods button,
+.ocean {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 18px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.streamTabs a[aria-current],
+.postTools button:hover,
+.postActions button:hover,
+.moods button[aria-pressed="true"],
+.pickReact button[aria-pressed="true"] {
+  background: var(--soft);
+}
+.streamTabs a:last-child,
+.postActions > .reactor + button + button {
+  margin-left: auto;
+}
+.noticeDot {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 30px;
+  background: var(--blush);
+  color: var(--text);
+  min-width: 20px;
+  padding: 0 5px;
+  font:
+    700 12px/20px "DM Sans Variable",
+    sans-serif;
+}
+.bottom button:last-child {
+  position: relative;
+}
+.bottom button:last-child .noticeDot {
+  position: absolute;
+  top: 0;
+  right: 5%;
+}
+.moment,
+.prompt,
+.notice,
+.profileIntro {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px #27486a05;
+}
+.prompt .byline button {
+  flex: 1;
+  text-align: left;
+  justify-content: start;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 16px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: 400;
+}
+.postTools {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 6px;
+  gap: 0;
+}
+.postTools button {
+  font-size: 14px;
+  padding-inline: 6px;
+}
+.postTools button:nth-child(3) svg,
+.pinned svg {
+  color: var(--focus);
+}
+.prompt {
+  padding-bottom: 9px;
+}
+.findPosts {
+  position: relative;
+  margin: 0 3px;
+}
+.findPosts input,
+.findPosts select {
+  min-width: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px;
+  border: 1px solid var(--line);
+  min-height: 44px;
+}
+.findPosts > input {
+  flex: 1;
+  max-width: 100%;
+}
+.findPosts > button {
+  padding-inline: 12px;
+}
+.findPosts details > div,
+.postMenu > div,
+.pickReact {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  background: var(--surface);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #14243f20;
+  display: grid;
+  gap: 6px;
+}
+.findPosts details > div {
+  width: min(100%, 310px);
+}
+.flow summary::-webkit-details-marker {
+  display: none;
+}
+.postMenu {
+  position: relative;
+  margin-left: auto;
+}
+.postMenu > div {
+  width: 180px;
+}
+.postMenu button {
+  text-align: left;
+  padding-left: 12px;
+}
+.postMenu button:hover,
+.notice[data-unread="true"] {
+  background: var(--wash);
+}
+.byline .author {
+  flex: 1;
+  min-width: 0;
+}
+.author a,
+.profileIntro h1,
+.notice button {
+  color: var(--text);
+}
+.author a {
+  font-size: 16px;
+  font-weight: 700;
+}
+.byline .avatar {
+  background: var(--soft);
+}
+.byline .when,
+.notice .when {
+  font-size: 13px;
+  padding: 0;
+  min-height: 24px;
+  display: inline;
+  color: var(--muted);
+  font-weight: 400;
+}
+.subline {
+  font-size: 13px;
+  color: var(--muted);
+}
+.subline svg {
+  display: inline;
+  width: 14px;
+  height: 14px;
+}
+.pinned {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.pinned svg {
+  width: 16px;
+}
+.moment:has(.pinned) {
+  background: linear-gradient(105deg, var(--paper), var(--surface) 72%);
+}
+.story,
+.remark p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  margin: 14px 0;
+}
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  aspect-ratio: 1.6;
+  margin: 12px -8px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--wash);
+}
+.collage button {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.collage img,
+.collage strong,
+.pickMem img,
+.attachStrip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collage img,
+.collage strong {
+  position: absolute;
+  inset: 0;
+}
+.collage button:focus-visible {
+  outline-offset: -4px;
+  z-index: 1;
+}
+.collage.group1 {
+  grid-template-columns: 1fr;
+  aspect-ratio: auto;
+}
+.group1 img {
+  position: static;
+  max-height: 540px;
+  object-fit: contain;
+}
+.group3 button:first-child {
+  grid-row: span 2;
+}
+.group3,
+.group4 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.collage strong {
+  background: #10263988;
+  display: grid;
+  place-items: center;
+  color: white;
+  font: 600 32px var(--serif);
+}
+.collage small,
+.pickMem small {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  background: #0d2135c9;
+  color: white;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+.collage small svg {
+  width: 14px;
+}
+.postActions {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-bottom: -8px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.postActions > .reactor {
+  flex: 1;
+}
+.reactor {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.whoReacted {
+  font-size: 13px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  gap: 5px;
+}
+.pickReact {
+  left: 0;
+  right: auto;
+  bottom: 95%;
+  grid-template-columns: repeat(6, 1fr);
+  width: min(100%, 330px);
+  padding: 6px;
+  gap: 0;
+}
+.pickReact button {
+  font-size: 21px;
+  min-width: 0;
+  padding: 0;
+}
+.pickReact button:nth-child(7) {
+  font-size: 14px;
+  grid-column: 1/-1;
+}
+.sharedGift,
+.giftTile {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-align: left;
+  margin: 8px 0;
+}
+.sharedGift,
+.chooseGift {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+.giftTile :is(svg, img) {
+  width: 110px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.giftTile b {
+  color: var(--text);
+  font: 600 17px var(--serif);
+}
+.giftTile div {
+  min-width: 0;
+  flex: 1;
+}
+.writeLink {
+  background: var(--soft);
+}
+.flow .ocean,
+.ocean {
+  background: var(--active);
+  color: white;
+  padding-inline: 20px;
+}
+.fresh {
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+  justify-self: center;
+}
+dialog.postEditor,
+dialog.thread {
+  width: min(94vw, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 22px 12px;
+  overflow-wrap: anywhere;
+}
+.postEditor header,
+.thread header,
+.publish,
+.thread form {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 5;
+  padding-block: 14px;
+}
+.publish,
+.thread form {
+  bottom: 0;
+  top: auto;
+  justify-content: end;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.postEditor fieldset,
+.thread textarea {
+  min-width: 0;
+}
+.postEditor textarea {
+  min-height: 124px;
+  resize: vertical;
+  font-size: 17px;
+  background: var(--wash);
+  margin-top: 12px;
+}
+.postEditor .occasion {
+  margin-top: 14px;
+  justify-content: space-between;
+}
+.occasion input {
+  width: min(60%, 200px);
+}
+.shareWarn {
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+.shareWarn input {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.attachStrip,
+.pickMem {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.attachStrip img,
+.pickMem img {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  height: auto;
+}
+.attachStrip > div > div {
+  display: flex;
+  justify-content: space-evenly;
+}
+.attachStrip button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+}
+.pickMem button {
+  position: relative;
+}
+.pickMem button[aria-pressed="true"] {
+  outline: 4px solid var(--active);
+  border-radius: 10px;
+}
+.moods {
+  gap: 4px;
+}
+.chooseGift {
+  display: block;
+  width: 100%;
+  margin: 6px auto;
+}
+.thread .remark {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.remark .postActions {
+  border: none;
+  justify-content: start;
+  font-size: 14px;
+}
+.remark .postActions button {
+  padding: 4px;
+}
+.answers {
+  border-left: 2px solid var(--soft);
+  margin: 14px 0 0 12px;
+  padding-left: 14px;
+}
+.answers .remark {
+  border: none;
+  background: var(--wash);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.thread textarea {
+  resize: vertical;
+  flex: 1;
+}
+.thread .avatar,
+.peek .avatar {
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+}
+.notice > div {
+  flex: 1;
+  min-width: 140px;
+}
+.notice button {
+  text-align: left;
+  padding: 0;
+  display: block;
+}
+.notice > button {
+  color: var(--link);
+}
+.peek {
+  margin: 10px auto;
+}
+.peek span:nth-child(2) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.peek img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.profileIntro {
+  text-align: center;
+}
+.profileIntro .avatar {
+  width: 76px;
+  height: 76px;
+  font-size: 32px;
+  margin: 0 auto 12px;
+}
+.profileIntro .rolltabs {
+  justify-content: center;
+  border: 0;
+  margin-top: 10px;
+}
+@media (max-width: 680px) {
+  .flow {
+    gap: 12px;
+  }
+  .postTools button {
+    flex: 1;
+    min-width: 44px;
+  }
+  .postTools button span {
+    display: none;
+  }
+  .moment,
+  .notice,
+  .prompt {
+    padding: 14px;
+  }
+  .moment .postActions button,
+  .streamTabs a {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+  .postActions .reactor {
+    flex: 0 1 auto;
+  }
+  .whoReacted {
+    width: 100%;
+  }
+  .postActions:has(.whoReacted) {
+    padding-top: 32px;
+  }
+  .whoReacted {
+    position: absolute;
+    top: 4px;
+    left: 0;
+  }
+  .streamTabs {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .collage {
+    margin: 10px -14px;
+    border-radius: 0;
+    aspect-ratio: 1.24;
+  }
+  .collage.group1 {
+    aspect-ratio: auto;
+  }
+  dialog.postEditor,
+  dialog.thread {
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    border-radius: 20px 20px 0 0;
+    margin: auto 0 0;
+    padding: env(safe-area-inset-top) 14px
+      calc(12px + env(safe-area-inset-bottom));
+  }
+  dialog.postEditor {
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  dialog.thread {
+    min-height: 56dvh;
+  }
+  .postEditor textarea {
+    min-height: 160px;
+  }
+  .attachStrip,
+  .pickMem {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .postEditor input,
+  .thread textarea {
+    font-size: 16px;
+  }
+  .byline {
+    gap: 7px;
+  }
+  .pickReact {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .postActions svg {
+    width: 16px;
+  }
+  .postActions button {
+    gap: 3px;
+  }
+  .moment .postActions button {
+    font-size: 13px;
+  }
+  .streamTabs a {
+    font-size: 13px;
+  }
+  .streamTabs {
+    gap: 2px;
+  }
+  .moment .byline .avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.profileIntro .rolltabs button {
+  padding: 8px 16px;
+  border-radius: 22px;
+}
+.profileIntro .rolltabs button[aria-pressed="true"],
+.highlight {
+  background: var(--soft);
+}
+.highlight {
+  padding: 12px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+}
+.moment .byline > a,
+.streamTabs a,
+.postMenu summary,
+.postTools button {
+  min-width: 44px;
+}
+.flow .subline button,
+.notice .when {
+  min-height: 32px;
+}
+.shell main .moment .postActions .pickReact button {
+  font-size: 20px;
+}
+.shell main .moment .pickReact button:last-child:nth-child(7) {
+  font-size: 14px;
+}
+.thread .byline {
+  flex-wrap: wrap;
+}
+.thread form .byline {
+  flex-wrap: nowrap;
+}
+@media (max-width: 680px) {
+  .profileIntro .rolltabs button {
+    padding-inline: 12px;
+  }
+  .pickReact {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(100%, 210px);
+  }
+  .moment .postActions .reactor + button + button {
+    margin-left: 0;
+  }
+  .postActions:has(.whoReacted) {
+    padding-top: 42px;
+  }
+  .thread .postActions {
+    justify-content: space-between;
+  }
+  .flow .byline .avatar {
+    height: 38px;
+    width: 38px;
+  }
+  .streamTabs a {
+    padding-inline: 8px;
+  }
+}

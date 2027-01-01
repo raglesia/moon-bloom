@@ -38,11 +38,28 @@ try {
       )
     ).ok,
   );
+  const timeline = await fetch(origin + "/api/timeline", {
+    ...opts,
+    method: "POST",
+    headers: {
+      ...opts.headers,
+      origin: "https://127.0.0.1:3191",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ op: "feed" }),
+  });
+  assert.equal(timeline.status, 401);
+  assert.match(timeline.headers.get("cache-control"), /no-store/);
   const login = await fetch(origin + "/login", opts);
   assert.equal(login.status, 200);
   assert.doesNotMatch(await login.text(), /Explore fictional preview/);
   for (const path of [
     "/",
+    "/timeline",
+    "/timeline/saved",
+    "/timeline/drafts",
+    "/notifications",
+    "/profile/partner",
     "/settings",
     "/memories",
     "/memories/upload",

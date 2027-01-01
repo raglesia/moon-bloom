@@ -627,7 +627,7 @@ export function Memories({ page, home }: { page: string; home: Home }) {
     </div>
   );
 }
-function Viewer({
+export function Viewer({
   f,
   busy,
   error,

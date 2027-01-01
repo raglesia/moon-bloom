@@ -31,6 +31,9 @@ import {
   owns,
   note,
 } from "@/lib/core";
+import { Timeline, Notifications } from "./timeline";
+import { Watch } from "./social";
+import type { Limits } from "@/lib/timeline";
 import { Memories, Recent } from "./memories";
 import { FacesProvider, Face, Picture, Storage } from "./media-tools";
 import { Studio } from "./gifts/studio";
@@ -47,17 +50,19 @@ const date = (iso: string, weekday = false) =>
 const amount = (n: number, label: string) =>
   n + " " + label + (n === 1 ? "" : "s");
 const actions = [
-  ["Share a Moment", "timeline", Camera],
+  ["Share a Moment", "timeline/new", Camera],
   ["Upload Memories", "memories/upload", ImagePlus],
   ["Write a Letter", "letters", Mail],
   ["Create a Gift", "gifts/new", Gift],
   ["Leave a Note", "notes", Feather],
 ] as const;
 export default function Dashboard({
+  limits,
   initial,
   page,
   time,
 }: {
+  limits: Limits;
   initial: Home;
   page: string;
   time: ReturnType<typeof localDate>;
@@ -204,292 +209,307 @@ export default function Dashboard({
     <p className="muted">No notes here yet. Send a little hello.</p>
   );
   return (
-    <FacesProvider>
-      <div className="shell" data-theme={home.theme}>
-        <Navigation page={page} create={() => openComposer()} demo={demo} />
-        <motion.main
-          initial={{ opacity: 0.93 }}
-          transition={{ duration: reduce ? 0 : 0.24 }}
-          animate={{ opacity: 1 }}
-        >
-          {page.startsWith("memories") ? (
-            <Memories page={page} home={home} />
-          ) : page.startsWith("gifts") ? (
-            <Studio page={page} home={home} />
-          ) : page === "home" ? (
-            <>
-              <header>
-                <div>
-                  <h1>
-                    Good {period}, {me.nickname || me.display_name}.{" "}
-                    <Sky className="sky" />
-                  </h1>
-                  <p>{date(day, true)}</p>
-                </div>
-                <Link
-                  href="/profile"
-                  aria-label="My profile"
-                  className="avatar"
-                >
-                  <Face initial={me.display_name[0]} />
-                </Link>
-              </header>
-              <section className="hero">
-                <div className="couple">
-                  <span className="avatar">
+    <Watch limits={limits}>
+      <FacesProvider>
+        <div className="shell" data-theme={home.theme}>
+          <Navigation page={page} create={() => openComposer()} demo={demo} />
+          <motion.main
+            initial={{ opacity: 0.93 }}
+            transition={{ duration: reduce ? 0 : 0.24 }}
+            animate={{ opacity: 1 }}
+          >
+            {page.startsWith("timeline") || page === "profile/partner" ? (
+              <Timeline home={home} page={page} />
+            ) : page === "notifications" ? (
+              <Notifications home={home} />
+            ) : page.startsWith("memories") ? (
+              <Memories page={page} home={home} />
+            ) : page.startsWith("gifts") ? (
+              <Studio page={page} home={home} />
+            ) : page === "home" ? (
+              <>
+                <header>
+                  <div>
+                    <h1>
+                      Good {period}, {me.nickname || me.display_name}.{" "}
+                      <Sky className="sky" />
+                    </h1>
+                    <p>{date(day, true)}</p>
+                  </div>
+                  <Link
+                    href="/profile"
+                    aria-label="My profile"
+                    className="avatar"
+                  >
                     <Face initial={me.display_name[0]} />
-                  </span>
-                  <span className="avatar">
-                    <Face mine={false} initial={partner.display_name[0]} />
-                  </span>
-                  {me.display_name} &amp; {partner.display_name}
-                </div>
-                <h2>{amount(d.total, "day")} together</h2>
-                <p>
-                  {amount(d.years, "year")}, {amount(d.months, "month")},{" "}
-                  {amount(d.days, "day")}
-                </p>
-                <p className="since">
-                  <Heart size={16} fill="currentColor" />{" "}
-                  {day < start ? "Starting" : "Since"} {date(start)}
-                </p>
-                <div className="count">
-                  {events.map(([label, event]) => (
-                    <div key={label}>
-                      {label}
-                      <strong>{left(event.left)}</strong>
-                    </div>
-                  ))}
-                </div>
-              </section>
-              <section className="quick" aria-label="Quick actions">
-                {actions.map(([label, key, Icon]) =>
-                  key === "notes" ? (
-                    <button key={key} onClick={() => openComposer()}>
-                      <Icon />
-                      {label}
-                    </button>
-                  ) : (
-                    <Link key={key} href={"/" + key}>
-                      <Icon />
-                      <span>
+                  </Link>
+                </header>
+                <section className="hero">
+                  <div className="couple">
+                    <span className="avatar">
+                      <Face initial={me.display_name[0]} />
+                    </span>
+                    <span className="avatar">
+                      <Face mine={false} initial={partner.display_name[0]} />
+                    </span>
+                    {me.display_name} &amp; {partner.display_name}
+                  </div>
+                  <h2>{amount(d.total, "day")} together</h2>
+                  <p>
+                    {amount(d.years, "year")}, {amount(d.months, "month")},{" "}
+                    {amount(d.days, "day")}
+                  </p>
+                  <p className="since">
+                    <Heart size={16} fill="currentColor" />{" "}
+                    {day < start ? "Starting" : "Since"} {date(start)}
+                  </p>
+                  <div className="count">
+                    {events.map(([label, event]) => (
+                      <div key={label}>
                         {label}
-                        {key !== "memories/upload" && key !== "gifts/new" && (
-                          <small>Coming soon</small>
-                        )}
-                      </span>
-                    </Link>
-                  ),
-                )}
-              </section>
-              <div className="panels">
-                <section className="paper">
-                  <header>
-                    <h2>
-                      <Mail />
-                      Little Love Notes
-                    </h2>
-                    <Link href="/notes">
-                      View all <ArrowRight />
-                    </Link>
-                  </header>
-                  {received.length ? renderNote(received[0]) : empty}
-                  <button onClick={() => openComposer()}>
-                    <Feather />
-                    Leave a Note
-                  </button>
-                </section>
-                <section>
-                  <h2>Upcoming Special Days</h2>
-                  {events.map(([label, event, Icon]) => (
-                    <div className="event" key={label}>
-                      <Icon />
-                      <div>
-                        <b>{label}</b>
-                        <small>{date(event.date)}</small>
+                        <strong>{left(event.left)}</strong>
                       </div>
-                      <strong>{left(event.left)}</strong>
-                    </div>
-                  ))}
-                </section>
-                <section>
-                  <h2>Recent Memories</h2>
-                  <Recent />
-                </section>
-                <section className="gifts">
-                  <Studio page="home" home={home} />
-                </section>
-              </div>
-            </>
-          ) : (
-            <>
-              <h1>{title(page)}</h1>
-              {page === "notes" ? (
-                <section>
-                  <Button onClick={() => openComposer()}>
-                    <NotebookPen />
-                    Leave a Note
-                  </Button>
-                  <div className="tabs">
-                    {["Received", "Sent"].map((x, i) => (
-                      <button
-                        key={x}
-                        aria-pressed={sent === !!i}
-                        onClick={() => tab(!!i)}
-                      >
-                        {x}
-                      </button>
                     ))}
                   </div>
-                  {(sent ? notes.filter((n) => owns(n, me.id)) : received).map(
-                    (n) => renderNote(n),
+                </section>
+                <section className="quick" aria-label="Quick actions">
+                  {actions.map(([label, key, Icon]) =>
+                    key === "notes" ? (
+                      <button key={key} onClick={() => openComposer()}>
+                        <Icon />
+                        {label}
+                      </button>
+                    ) : (
+                      <Link key={key} href={"/" + key}>
+                        <Icon />
+                        <span>
+                          {label}
+                          {key !== "timeline/new" &&
+                            key !== "memories/upload" &&
+                            key !== "gifts/new" && <small>Coming soon</small>}
+                        </span>
+                      </Link>
+                    ),
                   )}
-                  {!(sent
-                    ? notes.some((n) => owns(n, me.id))
-                    : received.length) && empty}
                 </section>
-              ) : page === "profile" ? (
-                <form
-                  className="panel fields"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const result = profile.safeParse(
-                      Object.fromEntries(new FormData(e.currentTarget)),
-                    );
-                    if (!result.success)
-                      return set(
-                        "Enter a display name and check the field lengths.",
-                      );
-                    commit("profile", result.data, {
-                      ...home,
-                      me: { ...me, ...result.data },
-                    });
-                  }}
-                >
-                  <span className="avatar">
-                    <Face initial={me.display_name[0]} />
-                  </span>
-                  <Picture />
-                  <label>
-                    Display name
-                    <input
-                      name="display_name"
-                      required
-                      maxLength={50}
-                      defaultValue={me.display_name}
-                    />
-                  </label>
-                  <label>
-                    Nickname
-                    <input
-                      name="nickname"
-                      maxLength={40}
-                      defaultValue={me.nickname}
-                    />
-                  </label>
-                  <label>
-                    Bio
-                    <textarea
-                      name="bio"
-                      maxLength={300}
-                      defaultValue={me.bio}
-                    />
-                  </label>
-                  <Button disabled={pending}>Save profile</Button>
-                </form>
-              ) : page === "settings" ? (
-                <section>
-                  <h2>Appearance</h2>
-                  <div className="tabs">
-                    {(["light", "dark", "system"] as const).map((t) => (
-                      <button
-                        disabled={pending}
-                        key={t}
-                        aria-pressed={home.theme === t}
-                        onClick={() =>
-                          commit("theme", t, { ...home, theme: t })
-                        }
-                      >
-                        {title(t)}
-                      </button>
+                <div className="panels">
+                  <section className="paper">
+                    <header>
+                      <h2>
+                        <Mail />
+                        Little Love Notes
+                      </h2>
+                      <Link href="/notes">
+                        View all <ArrowRight />
+                      </Link>
+                    </header>
+                    {received.length ? renderNote(received[0]) : empty}
+                    <button onClick={() => openComposer()}>
+                      <Feather />
+                      Leave a Note
+                    </button>
+                  </section>
+                  <section>
+                    <h2>Upcoming Special Days</h2>
+                    {events.map(([label, event, Icon]) => (
+                      <div className="event" key={label}>
+                        <Icon />
+                        <div>
+                          <b>{label}</b>
+                          <small>{date(event.date)}</small>
+                        </div>
+                        <strong>{left(event.left)}</strong>
+                      </div>
                     ))}
-                  </div>
-                  <Storage />
-                </section>
-              ) : (
-                <section className="soon">
-                  <BrandFlower />
-                  <h2>Coming soon</h2>
-                  <p>We’re saving this page for {title(page).toLowerCase()}.</p>
-                  <Link href="/">Back home</Link>
-                </section>
-              )}
-            </>
-          )}
-          <p role="status">{pending ? "Saving…" : status}</p>
-          {demo && <small>Fictional preview · Temporary data</small>}
-        </motion.main>
-        <dialog
-          ref={dialog}
-          aria-labelledby="compose"
-          onCancel={(e) => {
-            if (pending) e.preventDefault();
-          }}
-        >
-          <form
-            key={opening}
-            className="fields"
-            onSubmit={(e) => {
-              e.preventDefault();
-              submit(new FormData(e.currentTarget));
+                  </section>
+                  <section>
+                    <h2>Recent Memories</h2>
+                    <Recent />
+                  </section>
+                  <section className="gifts">
+                    <Studio page="home" home={home} />
+                  </section>
+                </div>
+                <Timeline home={home} page="home" />
+              </>
+            ) : (
+              <>
+                {page === "profile" ? (
+                  <Timeline page={page} home={home} />
+                ) : (
+                  <h1>{title(page)}</h1>
+                )}
+                {page === "notes" ? (
+                  <section>
+                    <Button onClick={() => openComposer()}>
+                      <NotebookPen />
+                      Leave a Note
+                    </Button>
+                    <div className="tabs">
+                      {["Received", "Sent"].map((x, i) => (
+                        <button
+                          key={x}
+                          aria-pressed={sent === !!i}
+                          onClick={() => tab(!!i)}
+                        >
+                          {x}
+                        </button>
+                      ))}
+                    </div>
+                    {(sent
+                      ? notes.filter((n) => owns(n, me.id))
+                      : received
+                    ).map((n) => renderNote(n))}
+                    {!(sent
+                      ? notes.some((n) => owns(n, me.id))
+                      : received.length) && empty}
+                  </section>
+                ) : page === "profile" ? (
+                  <form
+                    id="profile-edit"
+                    className="panel fields accountForm"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const result = profile.safeParse(
+                        Object.fromEntries(new FormData(e.currentTarget)),
+                      );
+                      if (!result.success)
+                        return set(
+                          "Enter a display name and check the field lengths.",
+                        );
+                      commit("profile", result.data, {
+                        ...home,
+                        me: { ...me, ...result.data },
+                      });
+                    }}
+                  >
+                    <span className="avatar">
+                      <Face initial={me.display_name[0]} />
+                    </span>
+                    <Picture />
+                    <label>
+                      Display name
+                      <input
+                        name="display_name"
+                        required
+                        maxLength={50}
+                        defaultValue={me.display_name}
+                      />
+                    </label>
+                    <label>
+                      Nickname
+                      <input
+                        name="nickname"
+                        maxLength={40}
+                        defaultValue={me.nickname}
+                      />
+                    </label>
+                    <label>
+                      Bio
+                      <textarea
+                        name="bio"
+                        maxLength={300}
+                        defaultValue={me.bio}
+                      />
+                    </label>
+                    <Button disabled={pending}>Save profile</Button>
+                  </form>
+                ) : page === "settings" ? (
+                  <section>
+                    <h2>Appearance</h2>
+                    <div className="tabs">
+                      {(["light", "dark", "system"] as const).map((t) => (
+                        <button
+                          disabled={pending}
+                          key={t}
+                          aria-pressed={home.theme === t}
+                          onClick={() =>
+                            commit("theme", t, { ...home, theme: t })
+                          }
+                        >
+                          {title(t)}
+                        </button>
+                      ))}
+                    </div>
+                    <Storage />
+                  </section>
+                ) : (
+                  <section className="soon">
+                    <BrandFlower />
+                    <h2>Coming soon</h2>
+                    <p>
+                      We’re saving this page for {title(page).toLowerCase()}.
+                    </p>
+                    <Link href="/">Back home</Link>
+                  </section>
+                )}
+              </>
+            )}
+            <p role="status">{pending ? "Saving…" : status}</p>
+            {demo && <small>Fictional preview · Temporary data</small>}
+          </motion.main>
+          <dialog
+            ref={dialog}
+            aria-labelledby="compose"
+            onCancel={(e) => {
+              if (pending) e.preventDefault();
             }}
           >
-            <header>
-              <h2 id="compose">
-                {remove
-                  ? "Delete this note?"
-                  : editing
-                    ? "Edit note"
-                    : "A note for " + partner.display_name}
-              </h2>
-              <button
-                type="button"
-                disabled={pending}
-                aria-label="Close"
-                onClick={() => dialog.current?.close()}
-              >
-                <X />
-              </button>
-            </header>
-            {remove ? (
-              <p>This permanently removes the note for both of you.</p>
-            ) : (
-              <textarea
-                name="content"
-                aria-label="Note"
-                placeholder="Something I wanted to tell you…"
-                required
-                maxLength={500}
-                defaultValue={editing?.content}
-              />
-            )}
-            <p role="status">{status}</p>
-            <Button
-              variant={remove ? "destructive" : "default"}
-              disabled={pending}
+            <form
+              key={opening}
+              className="fields"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submit(new FormData(e.currentTarget));
+              }}
             >
-              {pending
-                ? "Saving…"
-                : remove
-                  ? "Delete note"
-                  : editing
-                    ? "Save changes"
-                    : "Send note"}
-            </Button>
-          </form>
-        </dialog>
-      </div>
-    </FacesProvider>
+              <header>
+                <h2 id="compose">
+                  {remove
+                    ? "Delete this note?"
+                    : editing
+                      ? "Edit note"
+                      : "A note for " + partner.display_name}
+                </h2>
+                <button
+                  type="button"
+                  disabled={pending}
+                  aria-label="Close"
+                  onClick={() => dialog.current?.close()}
+                >
+                  <X />
+                </button>
+              </header>
+              {remove ? (
+                <p>This permanently removes the note for both of you.</p>
+              ) : (
+                <textarea
+                  name="content"
+                  aria-label="Note"
+                  placeholder="Something I wanted to tell you…"
+                  required
+                  maxLength={500}
+                  defaultValue={editing?.content}
+                />
+              )}
+              <p role="status">{status}</p>
+              <Button
+                variant={remove ? "destructive" : "default"}
+                disabled={pending}
+              >
+                {pending
+                  ? "Saving…"
+                  : remove
+                    ? "Delete note"
+                    : editing
+                      ? "Save changes"
+                      : "Send note"}
+              </Button>
+            </form>
+          </dialog>
+        </div>
+      </FacesProvider>
+    </Watch>
   );
 }
 function BrandFlower() {
