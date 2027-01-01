@@ -6,6 +6,7 @@ import { storage, key } from "@/lib/media-storage";
 import { gift, library } from "@/lib/media-library";
 import { cleanup, upload } from "@/lib/media-upload";
 import { preview } from "@/lib/core";
+export const maxDuration = 300;
 const headers = {
   "Cache-Control": "private, no-store",
   "Cross-Origin-Resource-Policy": "same-origin",

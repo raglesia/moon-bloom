@@ -57,7 +57,9 @@ export async function transaction<T>(fn: (q: Query) => Promise<T>): Promise<T> {
   const pool = (g.mediaPool ??= postgres(process.env.MEDIA_DATABASE_URL, {
     ssl: "verify-full",
     prepare: false,
-    max: 4,
+    max: process.env.VERCEL ? 2 : 4,
+    idle_timeout: 20,
+    connect_timeout: 12,
     onnotice: () => {},
   }));
   return pool.begin((tx) =>

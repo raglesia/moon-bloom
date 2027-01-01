@@ -18,6 +18,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Moon & Bloom
 
+Keep Vercel Hobby compatibility and the permanent https://moon-bloom.vercel.app domain. Use feature branches, protected previews and reviewed merges to main. Preserve production-only configuration. Never copy secrets to source, logs, CI or previews. Run the release checks in docs/production-checklist.md. Document forward migrations and rollback compatibility before release. Obtain separate approval before live database changes. Never reset production. Keep heavy video processing outside Vercel.
+
 Build a private digital home for exactly two partners. Preserve the tagline “Every moment with you is another page worth keeping.” Keep the experience warm, personal and calm. Use Ocean & Sunflowers tokens in app/globals.css, Lora headings, DM Sans text, quiet original SVG accents and Lucide controls. Preserve dark and system themes, focus, touch targets, reduced motion and safe areas. Avoid generic stats grids.
 
 Use strict TypeScript, App Router, local shadcn/ui, Tailwind, Zod and npm with the committed lockfile. Keep database access server-only. Reverify identity and membership for every private read and write. Maintain RLS, ownership, the two-slot invariant and private no-store responses. Never expose credentials, enable registration or allow preview in production. Use synthetic fixtures only. Never run uploaded HTML in this origin.

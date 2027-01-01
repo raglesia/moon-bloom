@@ -37,10 +37,10 @@ export async function authenticate(_: string, form: FormData) {
     const token = String(form.get("token") ?? "");
     if (!token || password.length < 12 || password.length > 128)
       return "Use a valid link and 12–128 characters.";
-    if (
-      (await db.auth.verifyOtp({ token_hash: token, type: "recovery" })).error
-    )
-      return failure;
+    const recovery = token.startsWith("pkce:")
+      ? await db.auth.exchangeCodeForSession(token.slice(5))
+      : await db.auth.verifyOtp({ token_hash: token, type: "recovery" });
+    if (recovery.error || !recovery.data.session) return failure;
     await member();
     if ((await db.auth.updateUser({ password })).error)
       return "Password rejected. Request another reset link.";

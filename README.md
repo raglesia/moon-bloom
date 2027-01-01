@@ -1,5 +1,7 @@
 # Moon & Bloom
 
+[Production](https://moon-bloom.vercel.app) · [Vercel workflow](docs/vercel.md) · [Release checks](docs/production-checklist.md) · [Rollback](docs/rollback.md)
+
 Every moment with you is another page worth keeping.
 
 A two-person journal built with Next.js App Router, React, strict TypeScript, Tailwind CSS, local shadcn/ui components, Lucide, Motion, Zod and Supabase. Keep this repository private.

@@ -2,7 +2,8 @@ import Login from "@/components/login";
 export default async function Reset({
   searchParams,
 }: {
-  searchParams: Promise<{ token_hash?: string }>;
+  searchParams: Promise<{ token_hash?: string; code?: string }>;
 }) {
-  return <Login token={(await searchParams).token_hash ?? ""} />;
+  const { code, token_hash } = await searchParams;
+  return <Login token={code ? `pkce:${code}` : (token_hash ?? "")} />;
 }

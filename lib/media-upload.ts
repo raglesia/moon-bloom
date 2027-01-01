@@ -6,6 +6,13 @@ import { processFile } from "./media-process";
 import { check, validate, type Input } from "./media";
 import { buffer } from "node:stream/consumers";
 const pending = (id: string) => key(id, "", "pending", false);
+export function checkProcessor(mime?: string) {
+  if (mime?.startsWith("video/"))
+    check(
+      !process.env.VERCEL && process.env.MEDIA_VIDEO_UPLOADS !== "0",
+      "Video uploads are unavailable on this host. Choose a photo instead.",
+    );
+}
 const kinds = ["original", "thumb", "display"] as const;
 export async function destroy(u: Row) {
   const store = storage();
@@ -53,6 +60,7 @@ export async function upload(c: Context, x: Input) {
   const store = storage(),
     { home: h, me: m } = c;
   if (x.op === "init") {
+    checkProcessor(x.mime);
     const size = validate(x),
       reserved = size + (x.mime!.startsWith("video") ? size : 0) + 1000000;
     const id = crypto.randomUUID();
@@ -99,6 +107,7 @@ export async function upload(c: Context, x: Input) {
     const [row] =
       await q`select * from media_uploads where id=${id} and home=${h} and owner_id=${m} and (status='published' or status='pending' and expires>now()) for update`;
     check(row, "Expired or already processing.");
+    if (row.status === "pending") checkProcessor(row.mime);
     if (row.status === "pending")
       await q`update media_uploads set status='processing',expires=now()+interval '30 minutes' where id=${id}`;
     return row;
