@@ -4,6 +4,10 @@
 
 Push a feature branch, open a PR and inspect CI and the protected Vercel preview. Previews start without provider credentials. Use local fictional tests or separately approved staging services for private flows. Review changes and migrations before merging. Native Git integration builds main and assigns the production alias after success. CI only verifies code. It never deploys or receives secrets. Check the served SHA after merging. See [rollback](rollback.md) if a release fails.
 
+## Initial release baseline
+
+Commit ff4bd52 passed a clean install, local checks and production isolation. Both Vercel targets reached Ready. Anonymous GET /login returned 200 on production and redirected to Vercel authentication on Preview. Protected application pages redirected to /login. The initial GitHub Actions run was blocked before execution by an account billing restriction. Until runners resume, require local check results during review. Keep this initial release as a rollback candidate and recheck its schema compatibility before reuse.
+
 Set Production only under Settings → Environment Variables. Use SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, APP_URL, GIFT_ALLOWED_HOSTS, MEDIA_DATABASE_URL, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_ENDPOINT and MEDIA_CLEANUP_SECRET. Set MEDIA_PARALLEL=1 and MEDIA_VIDEO_UPLOADS=0. Other limits use the defaults in .env.example. Never set CHAPTER_PREVIEW. Redeploy after changing settings.
 
 Set APP_URL and Supabase Site URL to https://moon-bloom.vercel.app and allow https://moon-bloom.vercel.app/reset exactly. Keep signup disabled. Open the default Supabase email in the browser that requested it. The server exchanges the returned PKCE code using the verifier cookie on password submission. The custom token hash template in [database setup](database.md) remains optional.
